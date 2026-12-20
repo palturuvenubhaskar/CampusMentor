@@ -41,6 +41,7 @@ public class UserService {
     private final PasswordEncoder passwordEncoder;
     private final AccessScopeService accessScopeService;
     private final AuditService auditService;
+    private final ForeignKeyDeletionGuard deletionGuard;
 
     public UserService(
             AppUserRepository userRepository,
@@ -51,7 +52,8 @@ public class UserService {
             ClassSectionRepository classSectionRepository,
             PasswordEncoder passwordEncoder,
             AccessScopeService accessScopeService,
-            AuditService auditService) {
+            AuditService auditService,
+            ForeignKeyDeletionGuard deletionGuard) {
         this.userRepository = userRepository;
         this.facultyProfileRepository = facultyProfileRepository;
         this.departmentRepository = departmentRepository;
@@ -61,6 +63,7 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
         this.accessScopeService = accessScopeService;
         this.auditService = auditService;
+        this.deletionGuard = deletionGuard;
     }
 
     @Transactional(readOnly = true)
@@ -228,6 +231,31 @@ public class UserService {
                 null, Map.of("mustChangePassword", true),
                 "Temporary password issued by administrator");
         return new TemporaryPasswordResponse(temporaryPassword);
+    }
+
+    @Transactional
+    public void deleteUser(UUID userId) {
+        AppUser actor = accessScopeService.requireAdmin();
+        AppUser user = userRepository.findByIdForUpdate(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+        if (user.getId().equals(actor.getId())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "You cannot delete your own account");
+        }
+        if (user.getRole() != Role.HOD && user.getRole() != Role.CLASS_MENTOR) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "Only HOD and Class Mentor accounts can be permanently deleted here");
+        }
+        deletionGuard.requireUnreferenced("public.app_user", userId, "user", "public.faculty_profile");
+
+        FacultyProfile profile = facultyProfileRepository.findByUserId(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.CONFLICT, "Faculty profile not found"));
+        auditService.record(
+                "USER_DELETED", "APP_USER", user.getId().toString(),
+                auditState(user, profile), Map.of("deleted", true),
+                "Account permanently deleted by administrator; audit history retained");
+        facultyProfileRepository.delete(profile);
+        facultyProfileRepository.flush();
+        userRepository.delete(user);
     }
 
     private AppUser findUser(UUID userId) {

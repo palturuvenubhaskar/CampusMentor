@@ -13,6 +13,7 @@ import { DataTable, TableBody, TableHead, Td, Th } from '@/components/ui/table'
 import {
   adminQueryKeys,
   createBranch,
+  deleteAdminRecord,
   invalidateAdmin,
   listBranches,
   listDepartments,
@@ -174,7 +175,7 @@ export function AdminBranchesPage() {
           </TableHead>
           <TableBody>
             {branches.map((branch) => {
-              const rowBusy = busyKey === `toggle-${branch.id}`
+              const rowBusy = busyKey === `toggle-${branch.id}` || busyKey === `delete-${branch.id}`
               return (
                 <tr key={branch.id}>
                   <Td className="font-medium">{branch.code}</Td>
@@ -213,6 +214,21 @@ export function AdminBranchesPage() {
                           Activate
                         </Button>
                       )}
+                      <ConfirmButton
+                        label="Delete"
+                        confirmLabel="Delete permanently"
+                        destructive
+                        busy={busyKey === `delete-${branch.id}`}
+                        disabled={rowBusy}
+                        onConfirm={() =>
+                          runAction(
+                            `delete-${branch.id}`,
+                            () => deleteAdminRecord('branches', branch.id),
+                            { title: 'Branch deleted', message: `${branch.code} was permanently deleted.` },
+                            'Could not delete branch',
+                          )
+                        }
+                      />
                     </div>
                   </Td>
                 </tr>

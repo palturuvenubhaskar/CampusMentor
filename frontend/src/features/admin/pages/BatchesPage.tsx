@@ -12,6 +12,7 @@ import { StatusBadge } from '@/components/ui/status-badge'
 import { DataTable, TableBody, TableHead, Td, Th } from '@/components/ui/table'
 import {
   adminQueryKeys,
+  deleteAdminRecord,
   createBatch,
   invalidateAdmin,
   listBatches,
@@ -166,7 +167,7 @@ export function AdminBatchesPage() {
           </TableHead>
           <TableBody>
             {batches.map((batch) => {
-              const rowBusy = busyKey === `toggle-${batch.id}`
+              const rowBusy = busyKey === `toggle-${batch.id}` || busyKey === `delete-${batch.id}`
               return (
                 <tr key={batch.id}>
                   <Td className="font-medium">{batch.name}</Td>
@@ -205,6 +206,20 @@ export function AdminBatchesPage() {
                           Activate
                         </Button>
                       )}
+                      <ConfirmButton
+                        label="Delete"
+                        confirmLabel="Delete permanently"
+                        destructive
+                        busy={busyKey === `delete-${batch.id}`}
+                        onConfirm={() =>
+                          runAction(
+                            `delete-${batch.id}`,
+                            () => deleteAdminRecord('batches', batch.id),
+                            { title: 'Batch deleted', message: `${batch.name} was permanently deleted.` },
+                            'Could not delete batch',
+                          )
+                        }
+                      />
                     </div>
                   </Td>
                 </tr>

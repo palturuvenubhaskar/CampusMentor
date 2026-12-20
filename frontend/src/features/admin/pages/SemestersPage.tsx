@@ -12,6 +12,7 @@ import { StatusBadge } from '@/components/ui/status-badge'
 import { DataTable, TableBody, TableHead, Td, Th } from '@/components/ui/table'
 import {
   adminQueryKeys,
+  deleteAdminRecord,
   createSemester,
   invalidateAdmin,
   listAcademicYears,
@@ -166,7 +167,7 @@ export function AdminSemestersPage() {
           </TableHead>
           <TableBody>
             {semesters.map((semester) => {
-              const rowBusy = busyKey === `toggle-${semester.id}`
+              const rowBusy = busyKey === `toggle-${semester.id}` || busyKey === `delete-${semester.id}`
               return (
                 <tr key={semester.id}>
                   <Td className="font-medium tabular-nums">Semester {semester.number}</Td>
@@ -204,6 +205,20 @@ export function AdminSemestersPage() {
                           Activate
                         </Button>
                       )}
+                      <ConfirmButton
+                        label="Delete"
+                        confirmLabel="Delete permanently"
+                        destructive
+                        busy={busyKey === `delete-${semester.id}`}
+                        onConfirm={() =>
+                          runAction(
+                            `delete-${semester.id}`,
+                            () => deleteAdminRecord('semesters', semester.id),
+                            { title: 'Semester deleted', message: `Semester ${semester.number} was permanently deleted.` },
+                            'Could not delete semester',
+                          )
+                        }
+                      />
                     </div>
                   </Td>
                 </tr>

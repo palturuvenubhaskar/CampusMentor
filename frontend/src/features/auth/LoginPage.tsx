@@ -123,6 +123,10 @@ export function LoginPage() {
             Forgot your password? Contact your administrator. They can issue a temporary password
             that you must change when you next sign in.
           </p>
+          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+            Setting up CCMMS for the first time? The server operator must create the initial
+            administrator account before anyone can sign in.
+          </p>
         </section>
       </div>
     </main>

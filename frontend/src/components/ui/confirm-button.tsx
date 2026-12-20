@@ -4,7 +4,7 @@ import { Button, type ButtonProps } from '@/components/ui/button'
 interface ConfirmButtonProps {
   label: string
   confirmLabel: string
-  onConfirm: () => Promise<void> | void
+  onConfirm: () => Promise<unknown> | void
   busy?: boolean
   disabled?: boolean
   variant?: ButtonProps['variant']

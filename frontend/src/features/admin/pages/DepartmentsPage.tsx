@@ -12,6 +12,7 @@ import { StatusBadge } from '@/components/ui/status-badge'
 import { DataTable, TableBody, TableHead, Td, Th } from '@/components/ui/table'
 import {
   adminQueryKeys,
+  deleteAdminRecord,
   assignHod,
   createDepartment,
   invalidateAdmin,
@@ -199,7 +200,8 @@ export function AdminDepartmentsPage() {
               const rowBusy =
                 busyKey === `hod-${department.id}` ||
                 busyKey === `unassign-${department.id}` ||
-                busyKey === `toggle-${department.id}`
+                busyKey === `toggle-${department.id}` ||
+                busyKey === `delete-${department.id}`
               return (
                 <tr key={department.id}>
                   <Td className="font-medium">{department.code}</Td>
@@ -277,6 +279,21 @@ export function AdminDepartmentsPage() {
                           Activate
                         </Button>
                       )}
+                      <ConfirmButton
+                        label="Delete"
+                        confirmLabel="Delete permanently"
+                        destructive
+                        busy={busyKey === `delete-${department.id}`}
+                        disabled={rowBusy}
+                        onConfirm={() =>
+                          runAction(
+                            `delete-${department.id}`,
+                            () => deleteAdminRecord('departments', department.id),
+                            { title: 'Department deleted', message: `${department.code} was permanently deleted.` },
+                            'Could not delete department',
+                          )
+                        }
+                      />
                     </div>
                   </Td>
                 </tr>

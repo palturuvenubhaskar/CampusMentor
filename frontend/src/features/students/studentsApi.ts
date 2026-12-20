@@ -1,5 +1,5 @@
 import type { QueryClient } from '@tanstack/react-query'
-import { apiDownload, apiGet, apiPatch, apiPost, apiPostForm } from '@/lib/api/client'
+import { apiDelete, apiDownload, apiGet, apiPatch, apiPost, apiPostForm } from '@/lib/api/client'
 import type { TemporaryPasswordResponse } from '@/lib/api/types'
 import type {
   CreatedStudentResponse,
@@ -74,6 +74,8 @@ export const createStudent = (body: CreateStudentBody) =>
 
 export const updateStudent = (id: string, body: UpdateStudentBody) =>
   apiPatch<StudentProfileDto>(`/admin/students/${id}`, body)
+
+export const deleteStudent = (id: string) => apiDelete<void>(`/admin/students/${id}`)
 
 export const transitionStudentEnrollment = (id: string, body: TransitionEnrollmentBody) =>
   apiPost<StudentProfileDto>(`/admin/students/${id}/enrollments`, body)

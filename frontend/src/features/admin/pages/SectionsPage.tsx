@@ -12,6 +12,7 @@ import { StatusBadge } from '@/components/ui/status-badge'
 import { DataTable, TableBody, TableHead, Td, Th } from '@/components/ui/table'
 import {
   adminQueryKeys,
+  deleteAdminRecord,
   createSection,
   invalidateAdmin,
   listBranches,
@@ -177,7 +178,7 @@ export function AdminSectionsPage() {
           </TableHead>
           <TableBody>
             {sections.map((section) => {
-              const rowBusy = busyKey === `toggle-${section.id}`
+              const rowBusy = busyKey === `toggle-${section.id}` || busyKey === `delete-${section.id}`
               return (
                 <tr key={section.id}>
                   <Td className="font-medium">{section.name}</Td>
@@ -217,6 +218,20 @@ export function AdminSectionsPage() {
                           Activate
                         </Button>
                       )}
+                      <ConfirmButton
+                        label="Delete"
+                        confirmLabel="Delete permanently"
+                        destructive
+                        busy={busyKey === `delete-${section.id}`}
+                        onConfirm={() =>
+                          runAction(
+                            `delete-${section.id}`,
+                            () => deleteAdminRecord('sections', section.id),
+                            { title: 'Section deleted', message: `${section.name} was permanently deleted.` },
+                            'Could not delete section',
+                          )
+                        }
+                      />
                     </div>
                   </Td>
                 </tr>

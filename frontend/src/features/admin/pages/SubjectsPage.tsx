@@ -12,6 +12,7 @@ import { StatusBadge } from '@/components/ui/status-badge'
 import { DataTable, TableBody, TableHead, Td, Th } from '@/components/ui/table'
 import {
   adminQueryKeys,
+  deleteAdminRecord,
   createSubject,
   invalidateAdmin,
   listDepartments,
@@ -246,7 +247,7 @@ export function AdminSubjectsPage() {
           </TableHead>
           <TableBody>
             {filteredSubjects.map((subject) => {
-              const rowBusy = busyKey === `toggle-${subject.id}`
+              const rowBusy = busyKey === `toggle-${subject.id}` || busyKey === `delete-${subject.id}`
               return (
                 <tr key={subject.id}>
                   <Td className="font-medium">{subject.code}</Td>
@@ -286,6 +287,20 @@ export function AdminSubjectsPage() {
                           Activate
                         </Button>
                       )}
+                      <ConfirmButton
+                        label="Delete"
+                        confirmLabel="Delete permanently"
+                        destructive
+                        busy={busyKey === `delete-${subject.id}`}
+                        onConfirm={() =>
+                          runAction(
+                            `delete-${subject.id}`,
+                            () => deleteAdminRecord('subjects', subject.id),
+                            { title: 'Subject deleted', message: `${subject.code} was permanently deleted.` },
+                            'Could not delete subject',
+                          )
+                        }
+                      />
                     </div>
                   </Td>
                 </tr>

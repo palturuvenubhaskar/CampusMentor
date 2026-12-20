@@ -13,6 +13,7 @@ import { DataTable, TableBody, TableHead, Td, Th } from '@/components/ui/table'
 import {
   adminQueryKeys,
   createUser,
+  deleteUser,
   invalidateAdmin,
   listDepartments,
   listUsers,
@@ -239,6 +240,18 @@ export function AdminUsersPage() {
     )
   }
 
+  async function handleDeleteUser(user: UserDto) {
+    await runAction(
+      `delete-${user.id}`,
+      () => deleteUser(user.id),
+      {
+        title: 'User permanently deleted',
+        message: `${user.username} and the faculty profile were deleted. Audit history was retained.`,
+      },
+      'Could not delete user',
+    )
+  }
+
   async function handleCopyPassword() {
     if (!issuedPassword) {
       return
@@ -260,7 +273,7 @@ export function AdminUsersPage() {
       <PageHeader
         title="Users and faculty"
         titleId="admin-users-title"
-        description="Create and manage HOD and faculty accounts. New accounts receive a temporary password."
+        description="Create and manage HOD and faculty accounts. Permanently delete accounts with no linked history; deactivate accounts that must be retained."
         actions={<Button onClick={openCreate}>New user</Button>}
       />
 
@@ -356,7 +369,9 @@ export function AdminUsersPage() {
             {filteredUsers.map((user) => {
               const isSelf = currentUser?.userId === user.id
               const isFaculty = user.role === 'HOD' || user.role === 'CLASS_MENTOR'
-              const rowBusy = busyKey === `toggle-${user.id}` || busyKey === `reset-${user.id}`
+              const rowBusy = busyKey === `toggle-${user.id}`
+                || busyKey === `reset-${user.id}`
+                || busyKey === `delete-${user.id}`
               const assignmentLabel =
                 user.role === 'ADMIN'
                   ? 'Institution-wide'
@@ -434,6 +449,16 @@ export function AdminUsersPage() {
                           disabled={rowBusy || isSelf}
                           onConfirm={() => handleResetPassword(user)}
                         />
+                        {isFaculty ? (
+                          <ConfirmButton
+                            label="Delete"
+                            confirmLabel="Delete permanently"
+                            destructive
+                            busy={busyKey === `delete-${user.id}`}
+                            disabled={rowBusy || isSelf}
+                            onConfirm={() => handleDeleteUser(user)}
+                          />
+                        ) : null}
                       </div>
                     )}
                   </Td>

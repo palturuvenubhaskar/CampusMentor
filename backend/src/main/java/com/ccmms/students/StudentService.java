@@ -11,6 +11,7 @@ import com.ccmms.identity.AccessScopeService;
 import com.ccmms.identity.AppUser;
 import com.ccmms.identity.AppUserRepository;
 import com.ccmms.identity.CcmmsUserDetailsService;
+import com.ccmms.identity.ForeignKeyDeletionGuard;
 import com.ccmms.identity.IdentityDtos.TemporaryPasswordResponse;
 import com.ccmms.identity.PasswordSupport;
 import com.ccmms.identity.Role;
@@ -55,6 +56,7 @@ public class StudentService {
     private final PasswordEncoder passwordEncoder;
     private final AccessScopeService accessScopeService;
     private final AuditService auditService;
+    private final ForeignKeyDeletionGuard deletionGuard;
 
     public StudentService(
             StudentRepository studentRepository,
@@ -66,7 +68,8 @@ public class StudentService {
             ClassSectionService classSectionService,
             PasswordEncoder passwordEncoder,
             AccessScopeService accessScopeService,
-            AuditService auditService) {
+            AuditService auditService,
+            ForeignKeyDeletionGuard deletionGuard) {
         this.studentRepository = studentRepository;
         this.guardianRepository = guardianRepository;
         this.enrollmentRepository = enrollmentRepository;
@@ -77,6 +80,7 @@ public class StudentService {
         this.passwordEncoder = passwordEncoder;
         this.accessScopeService = accessScopeService;
         this.auditService = auditService;
+        this.deletionGuard = deletionGuard;
     }
 
     @Transactional(readOnly = true)
@@ -405,6 +409,33 @@ public class StudentService {
                 before, Map.of("active", active),
                 active ? "Student activated by administrator" : "Student deactivated by administrator");
         return buildProfile(student, true);
+    }
+
+    @Transactional
+    public void deleteStudent(UUID studentId) {
+        accessScopeService.requireAdmin();
+        Student student = findStudent(studentId);
+        deletionGuard.requireUnreferenced("public.student", studentId, "student");
+        deletionGuard.requireNoAuditHistory("STUDENT", studentId, "student");
+        AppUser user = userRepository.findByIdForUpdate(student.getUserId())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Student account not found"));
+        if (user.getRole() != Role.STUDENT) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Student account role is invalid");
+        }
+        deletionGuard.requireUnreferenced("public.app_user", user.getId(), "student account", "public.student");
+        deletionGuard.requireNoAuditHistory("APP_USER", user.getId(), "student account");
+
+        auditService.record(
+                "STUDENT_DELETED", "STUDENT", studentId.toString(),
+                AuditStates.map("userId", user.getId(), "active", student.isActive()),
+                Map.of("deleted", true), "Unused student record permanently deleted by administrator");
+        auditService.record(
+                "USER_DELETED", "APP_USER", user.getId().toString(),
+                AuditStates.map("role", user.getRole().name(), "active", user.isActive()),
+                Map.of("deleted", true), "Unused student account permanently deleted by administrator");
+        studentRepository.delete(student);
+        studentRepository.flush();
+        userRepository.delete(user);
     }
 
     @Transactional

@@ -100,6 +100,23 @@ export const setUserActive = (id: string, active: boolean) =>
 export const resetUserPassword = (id: string) =>
   apiPost<TemporaryPasswordResponse>(`/admin/users/${id}/reset-password`)
 
+export type DeletableAdminResource =
+  | 'users'
+  | 'departments'
+  | 'branches'
+  | 'academic-years'
+  | 'semesters'
+  | 'batches'
+  | 'subjects'
+  | 'sections'
+  | 'classes'
+  | 'students'
+
+export const deleteAdminRecord = (resource: DeletableAdminResource, id: string) =>
+  apiDelete<void>(`/admin/${resource}/${id}`)
+
+export const deleteUser = (id: string) => deleteAdminRecord('users', id)
+
 // Branches
 export interface BranchBody extends CodeNameBody {
   departmentId: string

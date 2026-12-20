@@ -12,6 +12,7 @@ import { StatusBadge } from '@/components/ui/status-badge'
 import { DataTable, TableBody, TableHead, Td, Th } from '@/components/ui/table'
 import {
   adminQueryKeys,
+  deleteAdminRecord,
   createAcademicYear,
   invalidateAdmin,
   listAcademicYears,
@@ -162,7 +163,7 @@ export function AdminAcademicYearsPage() {
           </TableHead>
           <TableBody>
             {years.map((year) => {
-              const rowBusy = busyKey === `toggle-${year.id}`
+              const rowBusy = busyKey === `toggle-${year.id}` || busyKey === `delete-${year.id}`
               return (
                 <tr key={year.id}>
                   <Td className="font-medium">{year.name}</Td>
@@ -201,6 +202,20 @@ export function AdminAcademicYearsPage() {
                           Activate
                         </Button>
                       )}
+                      <ConfirmButton
+                        label="Delete"
+                        confirmLabel="Delete permanently"
+                        destructive
+                        busy={busyKey === `delete-${year.id}`}
+                        onConfirm={() =>
+                          runAction(
+                            `delete-${year.id}`,
+                            () => deleteAdminRecord('academic-years', year.id),
+                            { title: 'Academic year deleted', message: `${year.name} was permanently deleted.` },
+                            'Could not delete academic year',
+                          )
+                        }
+                      />
                     </div>
                   </Td>
                 </tr>

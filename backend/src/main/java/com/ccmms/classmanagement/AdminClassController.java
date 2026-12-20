@@ -57,6 +57,12 @@ public class AdminClassController {
         return classSectionService.setClassActive(id, false);
     }
 
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable UUID id) {
+        classSectionService.deleteClass(id);
+    }
+
     @PutMapping("/{id}/mentor")
     public ClassSectionDto assignMentor(
             @PathVariable UUID id, @Valid @RequestBody AssignMentorRequest request) {

@@ -3,6 +3,7 @@ package com.ccmms.institution;
 import com.ccmms.audit.AuditService;
 import com.ccmms.audit.AuditStates;
 import com.ccmms.identity.AccessScopeService;
+import com.ccmms.identity.ForeignKeyDeletionGuard;
 import com.ccmms.institution.InstitutionDtos.BranchDto;
 import com.ccmms.institution.InstitutionDtos.BranchRequest;
 import com.ccmms.institution.InstitutionDtos.CodeNameRequest;
@@ -24,16 +25,19 @@ public class BranchService {
     private final DepartmentRepository departmentRepository;
     private final AccessScopeService accessScopeService;
     private final AuditService auditService;
+    private final ForeignKeyDeletionGuard deletionGuard;
 
     public BranchService(
             BranchRepository branchRepository,
             DepartmentRepository departmentRepository,
             AccessScopeService accessScopeService,
-            AuditService auditService) {
+            AuditService auditService,
+            ForeignKeyDeletionGuard deletionGuard) {
         this.branchRepository = branchRepository;
         this.departmentRepository = departmentRepository;
         this.accessScopeService = accessScopeService;
         this.auditService = auditService;
+        this.deletionGuard = deletionGuard;
     }
 
     @Transactional(readOnly = true)
@@ -102,6 +106,17 @@ public class BranchService {
                 before, Map.of("active", active),
                 active ? "Branch activated" : "Branch deactivated");
         return toDtos(List.of(branch)).get(0);
+    }
+
+    @Transactional
+    public void deleteBranch(UUID id) {
+        accessScopeService.requireAdmin();
+        Branch branch = findBranch(id);
+        deletionGuard.requireUnreferenced("public.branch", id, "branch");
+        auditService.record(
+                "BRANCH_DELETED", "BRANCH", id.toString(),
+                auditState(branch), Map.of("deleted", true), "Branch permanently deleted by administrator");
+        branchRepository.delete(branch);
     }
 
     private Branch findBranch(UUID id) {

@@ -3,6 +3,7 @@ package com.ccmms.institution;
 import com.ccmms.audit.AuditService;
 import com.ccmms.audit.AuditStates;
 import com.ccmms.identity.AccessScopeService;
+import com.ccmms.identity.ForeignKeyDeletionGuard;
 import com.ccmms.institution.InstitutionDtos.BatchDto;
 import com.ccmms.institution.InstitutionDtos.BatchRequest;
 import java.util.List;
@@ -19,14 +20,17 @@ public class BatchService {
     private final BatchRepository batchRepository;
     private final AccessScopeService accessScopeService;
     private final AuditService auditService;
+    private final ForeignKeyDeletionGuard deletionGuard;
 
     public BatchService(
             BatchRepository batchRepository,
             AccessScopeService accessScopeService,
-            AuditService auditService) {
+            AuditService auditService,
+            ForeignKeyDeletionGuard deletionGuard) {
         this.batchRepository = batchRepository;
         this.accessScopeService = accessScopeService;
         this.auditService = auditService;
+        this.deletionGuard = deletionGuard;
     }
 
     @Transactional(readOnly = true)
@@ -85,6 +89,17 @@ public class BatchService {
                 before, Map.of("active", active),
                 active ? "Batch activated" : "Batch deactivated");
         return toDto(batch);
+    }
+
+    @Transactional
+    public void deleteBatch(UUID id) {
+        accessScopeService.requireAdmin();
+        Batch batch = findBatch(id);
+        deletionGuard.requireUnreferenced("public.batch", id, "batch");
+        auditService.record(
+                "BATCH_DELETED", "BATCH", id.toString(),
+                auditState(batch), Map.of("deleted", true), "Batch permanently deleted by administrator");
+        batchRepository.delete(batch);
     }
 
     private Batch findBatch(UUID id) {

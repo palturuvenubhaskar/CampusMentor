@@ -3,6 +3,7 @@ package com.ccmms.institution;
 import com.ccmms.audit.AuditService;
 import com.ccmms.audit.AuditStates;
 import com.ccmms.identity.AccessScopeService;
+import com.ccmms.identity.ForeignKeyDeletionGuard;
 import com.ccmms.institution.InstitutionDtos.SubjectDto;
 import com.ccmms.institution.InstitutionDtos.SubjectRequest;
 import java.util.List;
@@ -23,16 +24,19 @@ public class SubjectService {
     private final DepartmentRepository departmentRepository;
     private final AccessScopeService accessScopeService;
     private final AuditService auditService;
+    private final ForeignKeyDeletionGuard deletionGuard;
 
     public SubjectService(
             SubjectRepository subjectRepository,
             DepartmentRepository departmentRepository,
             AccessScopeService accessScopeService,
-            AuditService auditService) {
+            AuditService auditService,
+            ForeignKeyDeletionGuard deletionGuard) {
         this.subjectRepository = subjectRepository;
         this.departmentRepository = departmentRepository;
         this.accessScopeService = accessScopeService;
         this.auditService = auditService;
+        this.deletionGuard = deletionGuard;
     }
 
     @Transactional(readOnly = true)
@@ -92,6 +96,17 @@ public class SubjectService {
                 before, Map.of("active", active),
                 active ? "Subject activated" : "Subject deactivated");
         return toDtos(List.of(subject)).get(0);
+    }
+
+    @Transactional
+    public void deleteSubject(UUID id) {
+        accessScopeService.requireAdmin();
+        Subject subject = findSubject(id);
+        deletionGuard.requireUnreferenced("public.subject", id, "subject");
+        auditService.record(
+                "SUBJECT_DELETED", "SUBJECT", id.toString(),
+                auditState(subject), Map.of("deleted", true), "Subject permanently deleted by administrator");
+        subjectRepository.delete(subject);
     }
 
     private UUID resolveDepartmentId(UUID departmentId) {

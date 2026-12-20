@@ -14,6 +14,7 @@ import { useAdminAction } from '@/features/admin/useAdminAction'
 import { StudentFormModal, TransitionEnrollmentModal } from '@/features/students/StudentModals'
 import {
   getAdminStudent,
+  deleteStudent,
   invalidateStudents,
   listAdminStudents,
   resetStudentPassword,
@@ -135,6 +136,18 @@ export function AdminStudentsPage() {
     )
   }
 
+  async function handleDeleteStudent(student: StudentSummaryDto) {
+    await runAction(
+      `delete-${student.id}`,
+      async () => {
+        await deleteStudent(student.id)
+        await invalidateStudents(queryClient)
+      },
+      { title: 'Student deleted', message: `${student.fullName} was permanently deleted.` },
+      'Could not delete student',
+    )
+  }
+
   async function handleResetPassword(student: StudentSummaryDto) {
     await runAction(
       `reset-${student.id}`,
@@ -167,7 +180,7 @@ export function AdminStudentsPage() {
       <PageHeader
         title="Students"
         titleId="admin-students-title"
-        description="Manage student records, accounts, and immutable class enrollment history."
+        description="Manage student records and accounts. Permanent deletion is allowed only when no linked records or audit history exist; students with history can be deactivated."
         actions={
           <>
             <Button variant="outline" asChild>
@@ -296,7 +309,10 @@ export function AdminStudentsPage() {
           </TableHead>
           <TableBody>
             {filteredStudents.map((student) => {
-              const rowBusy = busyKey === `toggle-${student.id}` || busyKey === `reset-${student.id}`
+              const rowBusy =
+                busyKey === `toggle-${student.id}` ||
+                busyKey === `reset-${student.id}` ||
+                busyKey === `delete-${student.id}`
               return (
                 <tr key={student.id}>
                   <Td className="font-medium tabular-nums">{dash(student.rollNumber)}</Td>
@@ -373,6 +389,14 @@ export function AdminStudentsPage() {
                         busy={busyKey === `reset-${student.id}`}
                         disabled={rowBusy}
                         onConfirm={() => handleResetPassword(student)}
+                      />
+                      <ConfirmButton
+                        label="Delete"
+                        confirmLabel="Delete permanently"
+                        destructive
+                        busy={busyKey === `delete-${student.id}`}
+                        disabled={rowBusy}
+                        onConfirm={() => handleDeleteStudent(student)}
                       />
                     </div>
                   </Td>

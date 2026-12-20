@@ -3,6 +3,7 @@ package com.ccmms.institution;
 import com.ccmms.audit.AuditService;
 import com.ccmms.audit.AuditStates;
 import com.ccmms.identity.AccessScopeService;
+import com.ccmms.identity.ForeignKeyDeletionGuard;
 import com.ccmms.institution.InstitutionDtos.AcademicYearDto;
 import com.ccmms.institution.InstitutionDtos.AcademicYearRequest;
 import com.ccmms.institution.InstitutionDtos.SemesterDto;
@@ -25,16 +26,19 @@ public class AcademicYearService {
     private final SemesterRepository semesterRepository;
     private final AccessScopeService accessScopeService;
     private final AuditService auditService;
+    private final ForeignKeyDeletionGuard deletionGuard;
 
     public AcademicYearService(
             AcademicYearRepository academicYearRepository,
             SemesterRepository semesterRepository,
             AccessScopeService accessScopeService,
-            AuditService auditService) {
+            AuditService auditService,
+            ForeignKeyDeletionGuard deletionGuard) {
         this.academicYearRepository = academicYearRepository;
         this.semesterRepository = semesterRepository;
         this.accessScopeService = accessScopeService;
         this.auditService = auditService;
+        this.deletionGuard = deletionGuard;
     }
 
     @Transactional(readOnly = true)
@@ -182,6 +186,32 @@ public class AcademicYearService {
                 active ? "Semester activated" : "Semester deactivated");
         AcademicYear year = academicYearRepository.findById(semester.getAcademicYearId()).orElse(null);
         return toSemesterDto(semester, year);
+    }
+
+    @Transactional
+    public void deleteAcademicYear(UUID id) {
+        accessScopeService.requireAdmin();
+        AcademicYear year = findAcademicYear(id);
+        deletionGuard.requireUnreferenced("public.academic_year", id, "academic year");
+        auditService.record(
+                "ACADEMIC_YEAR_DELETED", "ACADEMIC_YEAR", id.toString(),
+                auditState(year), Map.of("deleted", true), "Academic year permanently deleted by administrator");
+        academicYearRepository.delete(year);
+    }
+
+    @Transactional
+    public void deleteSemester(UUID id) {
+        accessScopeService.requireAdmin();
+        Semester semester = findSemester(id);
+        deletionGuard.requireUnreferenced("public.semester", id, "semester");
+        auditService.record(
+                "SEMESTER_DELETED", "SEMESTER", id.toString(),
+                AuditStates.map(
+                        "academicYearId", semester.getAcademicYearId(),
+                        "number", semester.getNumber(),
+                        "active", semester.isActive()),
+                Map.of("deleted", true), "Semester permanently deleted by administrator");
+        semesterRepository.delete(semester);
     }
 
     private AcademicYear findAcademicYear(UUID id) {

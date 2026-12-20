@@ -5,6 +5,7 @@ import com.ccmms.audit.AuditStates;
 import com.ccmms.identity.AccessScopeService;
 import com.ccmms.identity.AppUser;
 import com.ccmms.identity.AppUserRepository;
+import com.ccmms.identity.ForeignKeyDeletionGuard;
 import com.ccmms.identity.Role;
 import com.ccmms.institution.InstitutionDtos.AssignHodRequest;
 import com.ccmms.institution.InstitutionDtos.CodeNameRequest;
@@ -31,18 +32,21 @@ public class DepartmentService {
     private final AppUserRepository userRepository;
     private final AccessScopeService accessScopeService;
     private final AuditService auditService;
+    private final ForeignKeyDeletionGuard deletionGuard;
 
     public DepartmentService(
             DepartmentRepository departmentRepository,
             HodDepartmentAssignmentRepository hodAssignmentRepository,
             AppUserRepository userRepository,
             AccessScopeService accessScopeService,
-            AuditService auditService) {
+            AuditService auditService,
+            ForeignKeyDeletionGuard deletionGuard) {
         this.departmentRepository = departmentRepository;
         this.hodAssignmentRepository = hodAssignmentRepository;
         this.userRepository = userRepository;
         this.accessScopeService = accessScopeService;
         this.auditService = auditService;
+        this.deletionGuard = deletionGuard;
     }
 
     @Transactional(readOnly = true)
@@ -111,6 +115,17 @@ public class DepartmentService {
                     });
         }
         return toDtos(List.of(department)).get(0);
+    }
+
+    @Transactional
+    public void deleteDepartment(UUID id) {
+        accessScopeService.requireAdmin();
+        Department department = findDepartment(id);
+        deletionGuard.requireUnreferenced("public.department", id, "department");
+        auditService.record(
+                "DEPARTMENT_DELETED", "DEPARTMENT", id.toString(),
+                auditState(department), Map.of("deleted", true), "Department permanently deleted by administrator");
+        departmentRepository.delete(department);
     }
 
     @Transactional

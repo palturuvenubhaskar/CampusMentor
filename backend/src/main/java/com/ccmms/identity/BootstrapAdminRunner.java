@@ -42,14 +42,24 @@ public class BootstrapAdminRunner implements ApplicationRunner {
     @Transactional
     public void run(ApplicationArguments args) {
         if (username == null || username.isBlank() || password == null || password.isBlank()) {
+            if (userRepository.countByRole(Role.ADMIN) == 0) {
+                log.warn("No administrator account exists. Set BOOTSTRAP_ADMIN_USERNAME and "
+                        + "BOOTSTRAP_ADMIN_PASSWORD for one startup to create the first administrator.");
+            }
             return;
         }
         String normalized = username.trim().toLowerCase(Locale.ROOT);
-        if (userRepository.existsByUsernameIgnoreCase(normalized)) {
+        var existingUser = userRepository.findByUsernameIgnoreCase(normalized);
+        if (existingUser.isPresent() && existingUser.get().getRole() != Role.ADMIN) {
+            throw new IllegalStateException(
+                    "Bootstrap administrator username already belongs to a non-administrator account");
+        }
+        if (existingUser.isPresent()) {
             return;
         }
-        if (password.length() < 10) {
-            throw new IllegalStateException("Bootstrap administrator password must be at least 10 characters");
+        if (!PasswordSupport.isStrong(password)) {
+            throw new IllegalStateException(
+                    "Bootstrap administrator password must be 10-100 characters and include letters and digits");
         }
         String name = fullName == null || fullName.isBlank() ? "CCMMS Administrator" : fullName.trim();
         userRepository.save(new AppUser(

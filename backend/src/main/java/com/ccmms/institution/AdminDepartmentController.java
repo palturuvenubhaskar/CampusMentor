@@ -55,6 +55,12 @@ public class AdminDepartmentController {
         return departmentService.setDepartmentActive(id, false);
     }
 
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable UUID id) {
+        departmentService.deleteDepartment(id);
+    }
+
     @PutMapping("/{id}/hod")
     public DepartmentDto assignHod(@PathVariable UUID id, @Valid @RequestBody AssignHodRequest request) {
         return departmentService.assignHod(id, request);

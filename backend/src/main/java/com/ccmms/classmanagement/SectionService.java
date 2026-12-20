@@ -6,6 +6,7 @@ import com.ccmms.classmanagement.ClassManagementDtos.SectionDto;
 import com.ccmms.classmanagement.ClassManagementDtos.SectionRequest;
 import com.ccmms.classmanagement.ClassManagementDtos.SectionUpdateRequest;
 import com.ccmms.identity.AccessScopeService;
+import com.ccmms.identity.ForeignKeyDeletionGuard;
 import com.ccmms.institution.Branch;
 import com.ccmms.institution.BranchRepository;
 import com.ccmms.institution.Department;
@@ -28,18 +29,21 @@ public class SectionService {
     private final DepartmentRepository departmentRepository;
     private final AccessScopeService accessScopeService;
     private final AuditService auditService;
+    private final ForeignKeyDeletionGuard deletionGuard;
 
     public SectionService(
             SectionRepository sectionRepository,
             BranchRepository branchRepository,
             DepartmentRepository departmentRepository,
             AccessScopeService accessScopeService,
-            AuditService auditService) {
+            AuditService auditService,
+            ForeignKeyDeletionGuard deletionGuard) {
         this.sectionRepository = sectionRepository;
         this.branchRepository = branchRepository;
         this.departmentRepository = departmentRepository;
         this.accessScopeService = accessScopeService;
         this.auditService = auditService;
+        this.deletionGuard = deletionGuard;
     }
 
     @Transactional(readOnly = true)
@@ -104,6 +108,17 @@ public class SectionService {
                 before, Map.of("active", active),
                 active ? "Section activated" : "Section deactivated");
         return toDtos(List.of(section)).get(0);
+    }
+
+    @Transactional
+    public void deleteSection(UUID id) {
+        accessScopeService.requireAdmin();
+        Section section = findSection(id);
+        deletionGuard.requireUnreferenced("public.section", id, "section");
+        auditService.record(
+                "SECTION_DELETED", "SECTION", id.toString(),
+                auditState(section), Map.of("deleted", true), "Section permanently deleted by administrator");
+        sectionRepository.delete(section);
     }
 
     private Section findSection(UUID id) {

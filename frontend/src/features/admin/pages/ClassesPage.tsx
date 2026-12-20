@@ -13,6 +13,7 @@ import { StatusBadge } from '@/components/ui/status-badge'
 import { DataTable, TableBody, TableHead, Td, Th } from '@/components/ui/table'
 import {
   adminQueryKeys,
+  deleteAdminRecord,
   assignMentor,
   createClass,
   invalidateAdmin,
@@ -316,7 +317,8 @@ export function AdminClassesPage() {
               const rowBusy =
                 busyKey === `mentor-${classSection.id}` ||
                 busyKey === `unassign-${classSection.id}` ||
-                busyKey === `toggle-${classSection.id}`
+                busyKey === `toggle-${classSection.id}` ||
+                busyKey === `delete-${classSection.id}`
 
               return (
                 <tr key={classSection.id}>
@@ -410,6 +412,20 @@ export function AdminClassesPage() {
                           Activate
                         </Button>
                       )}
+                      <ConfirmButton
+                        label="Delete"
+                        confirmLabel="Delete permanently"
+                        destructive
+                        busy={busyKey === `delete-${classSection.id}`}
+                        onConfirm={() =>
+                          runAction(
+                            `delete-${classSection.id}`,
+                            () => deleteAdminRecord('classes', classSection.id),
+                            { title: 'Class deleted', message: `${classSection.name} was permanently deleted.` },
+                            'Could not delete class',
+                          )
+                        }
+                      />
                     </div>
                   </Td>
                 </tr>

@@ -10,6 +10,7 @@ import com.ccmms.classmanagement.ClassManagementDtos.MentorAssignmentDto;
 import com.ccmms.identity.AccessScopeService;
 import com.ccmms.identity.AppUser;
 import com.ccmms.identity.AppUserRepository;
+import com.ccmms.identity.ForeignKeyDeletionGuard;
 import com.ccmms.identity.Role;
 import com.ccmms.institution.AcademicYear;
 import com.ccmms.institution.AcademicYearRepository;
@@ -48,6 +49,7 @@ public class ClassSectionService {
     private final AppUserRepository userRepository;
     private final AccessScopeService accessScopeService;
     private final AuditService auditService;
+    private final ForeignKeyDeletionGuard deletionGuard;
 
     public ClassSectionService(
             ClassSectionRepository classSectionRepository,
@@ -60,7 +62,8 @@ public class ClassSectionService {
             ClassMentorAssignmentRepository mentorAssignmentRepository,
             AppUserRepository userRepository,
             AccessScopeService accessScopeService,
-            AuditService auditService) {
+            AuditService auditService,
+            ForeignKeyDeletionGuard deletionGuard) {
         this.classSectionRepository = classSectionRepository;
         this.sectionRepository = sectionRepository;
         this.semesterRepository = semesterRepository;
@@ -72,6 +75,7 @@ public class ClassSectionService {
         this.userRepository = userRepository;
         this.accessScopeService = accessScopeService;
         this.auditService = auditService;
+        this.deletionGuard = deletionGuard;
     }
 
     @Transactional(readOnly = true)
@@ -188,6 +192,17 @@ public class ClassSectionService {
                     });
         }
         return toDtos(List.of(classSection)).get(0);
+    }
+
+    @Transactional
+    public void deleteClass(UUID id) {
+        accessScopeService.requireAdmin();
+        ClassSection classSection = findClass(id);
+        deletionGuard.requireUnreferenced("public.class_section", id, "class");
+        auditService.record(
+                "CLASS_DELETED", "CLASS_SECTION", id.toString(),
+                auditState(classSection), Map.of("deleted", true), "Class permanently deleted by administrator");
+        classSectionRepository.delete(classSection);
     }
 
     @Transactional
