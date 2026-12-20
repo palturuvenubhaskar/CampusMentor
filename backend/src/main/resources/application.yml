@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: ccmms-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/mentor}
+    username: ${DB_USERNAME:mentor}
+    password: ${DB_PASSWORD:mentor_dev_password}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+app:
+  storage:
+    # Local development filesystem directory outside the public web root;
+    # swap FileStorageService implementation for S3-compatible object storage in production.
+    local-dir: ${STORAGE_LOCAL_DIR:storage}
+  bootstrap:
+    # First administrator is created only when both values are provided via
+    # environment variables. No default credentials exist in the repository.
+    admin-username: ${BOOTSTRAP_ADMIN_USERNAME:}
+    admin-password: ${BOOTSTRAP_ADMIN_PASSWORD:}
+    admin-full-name: ${BOOTSTRAP_ADMIN_FULL_NAME:CCMMS Administrator}
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${SESSION_COOKIE_SECURE:false}
+
+logging:
+  level:
+    root: INFO

@@ -18,9 +18,11 @@ frontend/coverage/
 *.log
 npm-debug.log*
 
-# Local file storage (dev adapter for uploads)
+# Local file storage (dev adapter for uploads) and database backups
 storage/
+backend/storage/
 uploads/
+backups/
 
 # IDE / OS
 .idea/

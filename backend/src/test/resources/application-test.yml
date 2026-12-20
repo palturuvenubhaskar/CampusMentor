@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5432/mentor_test}
+    username: ${TEST_DB_USERNAME:mentor}
+    password: ${TEST_DB_PASSWORD:mentor_dev_password}
+
+app:
+  storage:
+    local-dir: ${java.io.tmpdir}/ccmms-test-storage
