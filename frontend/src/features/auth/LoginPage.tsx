@@ -64,8 +64,8 @@ export function LoginPage() {
             CM
           </div>
           <div>
-            <p className="font-display text-sm font-semibold leading-tight text-navy">
-              Class Mentor Management System
+            <p translate="no" className="font-display text-sm font-semibold leading-tight text-navy">
+              CampusMentor
             </p>
             <p className="text-xs leading-tight text-muted-foreground">College academic operations</p>
           </div>
@@ -124,7 +124,7 @@ export function LoginPage() {
             that you must change when you next sign in.
           </p>
           <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-            Setting up CCMMS for the first time? The server operator must create the initial
+            Setting up CampusMentor for the first time? The server operator must create the initial
             administrator account before anyone can sign in.
           </p>
         </section>

@@ -141,10 +141,10 @@ export function AppLayout() {
             CM
           </div>
           <div>
-            <p className="font-display text-sm font-semibold leading-tight text-navy">
-              Class Mentor
+            <p translate="no" className="font-display text-sm font-semibold leading-tight text-navy">
+              CampusMentor
             </p>
-            <p className="text-xs leading-tight text-muted-foreground">Management System</p>
+            <p className="text-xs leading-tight text-muted-foreground">College academic operations</p>
           </div>
         </div>
 

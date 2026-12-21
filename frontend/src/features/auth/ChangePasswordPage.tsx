@@ -99,8 +99,8 @@ export function ChangePasswordPage() {
             CM
           </div>
           <div>
-            <p className="font-display text-sm font-semibold leading-tight text-navy">
-              Class Mentor Management System
+            <p translate="no" className="font-display text-sm font-semibold leading-tight text-navy">
+              CampusMentor
             </p>
             <p className="text-xs leading-tight text-muted-foreground">
               {user.fullName} · {roleLabel(user.role)}
