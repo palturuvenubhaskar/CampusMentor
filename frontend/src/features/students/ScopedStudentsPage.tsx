@@ -96,7 +96,7 @@ export function ScopedStudentsPage({ scope }: { scope: 'HOD' | 'CLASS_MENTOR' })
       />
 
       {students.length > 0 ? (
-        <div className="flex flex-wrap items-end gap-3 rounded-xl border border-border bg-surface p-3.5">
+        <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-border bg-surface shadow-surface p-3.5">
           <div className="min-w-[200px] flex-1">
             <label htmlFor="scoped-students-search" className="mb-1 block text-xs font-medium text-muted-foreground">
               Search students

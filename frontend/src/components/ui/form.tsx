@@ -15,7 +15,7 @@ interface FieldProps {
 export function Field({ label, htmlFor, required, hint, error, className, children }: FieldProps) {
   return (
     <div className={cn('space-y-1.5', className)}>
-      <label htmlFor={htmlFor} className="block text-sm font-medium text-foreground">
+      <label htmlFor={htmlFor} className="block text-[13px] font-semibold text-foreground">
         {label}
         {required ? (
           <span className="ml-0.5 text-destructive" aria-hidden="true">
@@ -66,10 +66,10 @@ export function FormPanel({
   return (
     <section
       aria-label={title}
-      className="rounded-xl border border-border bg-surface p-5 shadow-surface"
+      className="rounded-2xl border border-border bg-surface p-5 shadow-surface"
     >
       <div className="mb-4">
-        <h2 className="text-base font-semibold text-foreground">{title}</h2>
+        <h2 className="font-display text-lg font-semibold tracking-tight text-foreground">{title}</h2>
         {description ? <p className="mt-0.5 text-sm text-muted-foreground">{description}</p> : null}
       </div>
       <form onSubmit={handleSubmit} noValidate>
@@ -77,7 +77,7 @@ export function FormPanel({
           {children}
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <Button type="submit" disabled={busy} aria-busy={busy}>
-              {busy ? 'Saving…' : submitLabel}
+              {busy ? 'Saving.' : submitLabel}
             </Button>
             <Button type="button" variant="outline" onClick={onCancel} disabled={busy}>
               Cancel

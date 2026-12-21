@@ -161,7 +161,7 @@ export function ReportsPage({ role }: ReportsPageProps) {
         </Notice>
       ) : null}
 
-      <div className="space-y-4 rounded-xl border border-border bg-surface p-4 shadow-surface print:hidden">
+      <div className="space-y-4 rounded-2xl border border-border bg-surface shadow-surface p-4 print:hidden">
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Report types">
           {REPORT_TABS.map((tab) => {
             const active = reportType === tab.type
@@ -237,10 +237,10 @@ export function ReportsPage({ role }: ReportsPageProps) {
         />
       ) : report ? (
         <div className="space-y-4">
-          <div className="rounded-xl border border-border bg-surface p-4 shadow-surface print:border-0 print:shadow-none">
+          <div className="rounded-2xl border border-border bg-surface shadow-surface p-4 print:border-0 print:shadow-none">
             <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-3">
               <div>
-                <h2 className="text-base font-semibold text-foreground">{report.title}</h2>
+                <h2 className="font-display text-lg font-semibold tracking-tight text-foreground">{report.title}</h2>
                 <p className="text-xs text-muted-foreground">Scope: {report.scopeLabel}</p>
               </div>
               <p className="text-xs text-muted-foreground">

@@ -471,7 +471,7 @@ export function AttendanceRegisterPage({ mode }: { mode: 'mentor' | 'hod' | 'adm
         </div>
       ) : null}
 
-      <div className="no-print flex flex-wrap items-end justify-between gap-3 rounded-xl border border-border bg-surface p-3.5 shadow-surface">
+      <div className="no-print flex flex-wrap items-end justify-between gap-3 rounded-2xl border border-border bg-surface shadow-surface p-3.5 shadow-surface">
         <div className="flex flex-wrap items-end gap-2">
           <div>
             <label htmlFor="reg-month" className="mb-1 block text-xs font-medium text-muted-foreground">
@@ -618,7 +618,7 @@ export function AttendanceRegisterPage({ mode }: { mode: 'mentor' | 'hod' | 'adm
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-surface px-3.5 py-2 text-xs text-muted-foreground">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border bg-surface shadow-surface px-3.5 py-2 text-xs text-muted-foreground">
         <div className="flex flex-wrap items-center gap-3">
           <span className="font-semibold text-foreground">Legend:</span>
           <span>
@@ -645,7 +645,7 @@ export function AttendanceRegisterPage({ mode }: { mode: 'mentor' | 'hod' | 'adm
       </div>
 
       {canEdit && students.length > 0 ? (
-        <div className="no-print flex flex-wrap items-end justify-between gap-3 rounded-xl border border-border bg-surface px-3.5 py-3">
+        <div className="no-print flex flex-wrap items-end justify-between gap-3 rounded-2xl border border-border bg-surface shadow-surface px-3.5 py-3">
           <div className="flex flex-wrap items-end gap-2">
             <div>
               <label htmlFor="bulk-day" className="mb-1 block text-xs font-medium text-muted-foreground">
@@ -787,7 +787,7 @@ export function AttendanceRegisterPage({ mode }: { mode: 'mentor' | 'hod' | 'adm
                   })}
                 </select>
               </div>
-              <div className="divide-y divide-border rounded-xl border border-border bg-surface">
+              <div className="divide-y divide-border rounded-2xl border border-border bg-surface shadow-surface">
                 {filteredStudents.map((student) => {
                   const status = effectiveStatus(student, clampedMobileDay)
                   const stats = computeRowStats(student, daysInMonth, register.thresholdPercent, draft)
@@ -850,7 +850,7 @@ export function AttendanceRegisterPage({ mode }: { mode: 'mentor' | 'hod' | 'adm
           <div
             ref={gridContainerRef}
             className={cn(
-              'overflow-auto rounded-xl border border-border bg-surface shadow-surface max-h-[72vh]',
+              'overflow-auto rounded-2xl border border-border bg-surface shadow-surface max-h-[72vh]',
               mobileView === 'day' ? 'hidden md:block' : 'block',
             )}
           >

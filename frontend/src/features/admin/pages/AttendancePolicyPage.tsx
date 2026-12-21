@@ -176,10 +176,10 @@ export function AttendancePolicyPage() {
       <div className="grid gap-5 lg:grid-cols-2">
         <form
           onSubmit={(event) => void handleSaveInstitution(event)}
-          className="space-y-4 rounded-xl border border-border bg-surface p-5"
+          className="space-y-4 rounded-2xl border border-border bg-surface shadow-surface p-5"
         >
           <div>
-            <h2 className="text-base font-semibold text-foreground">Institution default threshold</h2>
+            <h2 className="font-display text-lg font-semibold tracking-tight text-foreground">Institution default threshold</h2>
             <p className="mt-0.5 text-sm text-muted-foreground">
               Applies to all semesters unless a semester-specific override exists.
             </p>
@@ -213,10 +213,10 @@ export function AttendancePolicyPage() {
 
         <form
           onSubmit={(event) => void handleSaveSemesterOverride(event)}
-          className="space-y-4 rounded-xl border border-border bg-surface p-5"
+          className="space-y-4 rounded-2xl border border-border bg-surface shadow-surface p-5"
         >
           <div>
-            <h2 className="text-base font-semibold text-foreground">Semester override</h2>
+            <h2 className="font-display text-lg font-semibold tracking-tight text-foreground">Semester override</h2>
             <p className="mt-0.5 text-sm text-muted-foreground">
               Optionally set a distinct minimum attendance threshold for one semester.
             </p>
@@ -271,7 +271,7 @@ export function AttendancePolicyPage() {
       </div>
 
       <section aria-labelledby="semester-overrides-heading" className="space-y-3">
-        <h2 id="semester-overrides-heading" className="text-base font-semibold text-foreground">
+        <h2 id="semester-overrides-heading" className="font-display text-lg font-semibold tracking-tight text-foreground">
           Configured semester overrides
         </h2>
         {policy.semesterOverrides.length === 0 ? (

@@ -124,11 +124,11 @@ export function MentorAcademicsPage() {
           {data.offerings.map((offering) => (
             <section
               key={offering.id}
-              className="space-y-3 rounded-xl border border-border bg-surface p-4"
+              className="space-y-3 rounded-2xl border border-border bg-surface shadow-surface p-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-base font-semibold text-foreground">
+                  <h2 className="font-display text-lg font-semibold tracking-tight text-foreground">
                     <span className="font-mono text-sm text-muted-foreground">{offering.subjectCode}</span>{' '}
                     · {offering.subjectName}
                   </h2>
@@ -737,7 +737,7 @@ function ExamMarksEditorModal({
           </div>
 
           {!sheet.canEdit ? (
-            <div className="grid gap-3 rounded-lg border border-border bg-surface p-3 sm:grid-cols-[1fr_auto] sm:items-end">
+            <div className="grid gap-3 rounded-2xl border border-border bg-surface shadow-surface p-3 sm:grid-cols-[1fr_auto] sm:items-end">
               <Field label="Reopen to Draft (requires reason)" htmlFor="reopen-marks-reason">
                 <input
                   id="reopen-marks-reason"
@@ -759,7 +759,7 @@ function ExamMarksEditorModal({
           ) : null}
 
           {importOpen && sheet.canEdit ? (
-            <div className="space-y-3 rounded-lg border border-border bg-surface p-4">
+            <div className="space-y-3 rounded-2xl border border-border bg-surface shadow-surface p-4">
               <h3 className="text-sm font-semibold text-foreground">Excel marks import (FR-014)</h3>
               <p className="text-xs text-muted-foreground">
                 Upload an .xlsx file matching the roster template (plain values only, no formulas, max 5 MB).

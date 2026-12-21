@@ -2,34 +2,41 @@
 
 /*
  * Design tokens for CampusMentor.
- * Neutral surfaces, one blue accent, navy emphasis (academi.cx reference,
- * UI_UX_RULES.md section 3). Semantic colors are reserved for status meaning.
+ * Restrained neutral surfaces, a single indigo accent, and deep ink emphasis
+ * (reference site visual language, adapted to UI_UX_RULES.md section 3).
+ * Semantic colors are reserved for status meaning.
  */
 :root {
-  --background: #f7f7f7;
+  --background: #f6f6fa;
   --surface: #ffffff;
-  --foreground: #16202e;
-  --muted-foreground: #5c6a7d;
-  --border: #e3e8ef;
-  --input: #e3e8ef;
-  --ring: #1e88e5;
+  --foreground: #12121a;
+  --muted-foreground: #5d6170;
+  --border: #e5e6ee;
+  --input: #d9dbe6;
+  --ring: #5b3df5;
 
-  --primary: #1e88e5;
-  --primary-dark: #1668b5;
-  --primary-soft: #e3f0fc;
-  --navy: #123a5e;
+  --primary: #5b3df5;
+  --primary-dark: #4830cf;
+  --primary-soft: #efeaff;
+  --primary-foreground: #ffffff;
+  --navy: #14112a;
 
-  --secondary: #f1f4f8;
-  --secondary-foreground: #16202e;
-  --accent: #e3f0fc;
-  --accent-foreground: #123a5e;
-  --muted: #f1f4f8;
-  --destructive: #b42318;
+  --secondary: #f3f3f8;
+  --secondary-foreground: #12121a;
+  --accent: #efeaff;
+  --accent-foreground: #3a24b8;
+  --muted: #f3f3f8;
+  --destructive: #c02a1d;
+  --destructive-soft: #fef1ef;
   --destructive-foreground: #ffffff;
   --success: #067647;
-  --warning: #b54708;
+  --success-soft: #e9f7f0;
+  --warning: #a15c07;
+  --warning-soft: #fff6e3;
+  --info: #175cd3;
+  --info-soft: #edf3ff;
 
-  --radius: 0.5rem;
+  --radius: 0.75rem;
 }
 
 @theme inline {
@@ -44,6 +51,7 @@
   --color-primary: var(--primary);
   --color-primary-dark: var(--primary-dark);
   --color-primary-soft: var(--primary-soft);
+  --color-primary-foreground: var(--primary-foreground);
   --color-navy: var(--navy);
 
   --color-secondary: var(--secondary);
@@ -52,20 +60,26 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-muted: var(--muted);
   --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
   --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
 
   --font-sans: "Geist Variable", "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Geist Variable", "Geist", ui-sans-serif, system-ui, sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: 0.75rem;
-  --radius-2xl: 1rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
 
-  --shadow-surface: 0 1px 2px rgba(18, 58, 94, 0.06);
+  --shadow-surface: 0 1px 2px rgba(20, 17, 42, 0.04), 0 12px 32px -26px rgba(20, 17, 42, 0.35);
+  --shadow-raised: 0 2px 4px rgba(20, 17, 42, 0.05), 0 24px 48px -28px rgba(43, 24, 130, 0.35);
 }
 
 @layer base {
@@ -75,6 +89,7 @@
 
   html {
     color-scheme: light;
+    scroll-behavior: smooth;
   }
 
   body {
@@ -83,8 +98,14 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-primary-soft);
+    color: var(--color-accent-foreground);
   }
 
   :focus-visible {

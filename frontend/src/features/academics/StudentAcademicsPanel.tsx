@@ -45,7 +45,7 @@ export function StudentAcademicsPanel({
   return (
     <div className="space-y-5">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-border bg-surface p-4">
+        <div className="rounded-2xl border border-border bg-surface shadow-surface p-4">
           <p className="text-xs font-medium text-muted-foreground">Cumulative GPA (CGPA)</p>
           <p className="mt-1 text-xl font-semibold tabular-nums text-navy">
             {data.cgpa === null ? 'Pending' : data.cgpa.toFixed(2)}
@@ -55,7 +55,7 @@ export function StudentAcademicsPanel({
           </p>
         </div>
 
-        <div className="rounded-xl border border-border bg-surface p-4">
+        <div className="rounded-2xl border border-border bg-surface shadow-surface p-4">
           <p className="text-xs font-medium text-muted-foreground">Credits earned</p>
           <p className="mt-1 text-xl font-semibold tabular-nums text-foreground">
             {data.earnedCredits} / {data.totalCredits}
@@ -63,7 +63,7 @@ export function StudentAcademicsPanel({
           <p className="mt-0.5 text-xs text-muted-foreground">Across evaluated subjects</p>
         </div>
 
-        <div className="rounded-xl border border-border bg-surface p-4">
+        <div className="rounded-2xl border border-border bg-surface shadow-surface p-4">
           <p className="text-xs font-medium text-muted-foreground">Open backlogs</p>
           <p
             className={cn(
@@ -76,7 +76,7 @@ export function StudentAcademicsPanel({
           <p className="mt-0.5 text-xs text-muted-foreground">Verified failed offerings</p>
         </div>
 
-        <div className="rounded-xl border border-border bg-surface p-4">
+        <div className="rounded-2xl border border-border bg-surface shadow-surface p-4">
           <p className="text-xs font-medium text-muted-foreground">Semesters on record</p>
           <p className="mt-1 text-xl font-semibold tabular-nums text-foreground">{data.semesters.length}</p>
           <p className="mt-0.5 text-xs text-muted-foreground">Preserved enrollment history</p>
@@ -100,7 +100,7 @@ export function StudentAcademicsPanel({
           {data.semesters.map((semester) => (
             <section
               key={semester.classSectionId}
-              className="space-y-3 rounded-xl border border-border bg-surface p-4"
+              className="space-y-3 rounded-2xl border border-border bg-surface shadow-surface p-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>

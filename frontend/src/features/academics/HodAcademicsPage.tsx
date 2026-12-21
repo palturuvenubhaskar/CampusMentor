@@ -83,7 +83,7 @@ export function HodAcademicsPage() {
       ) : null}
 
       <div className="space-y-3">
-        <h2 className="text-base font-semibold text-foreground">Class academic summary</h2>
+        <h2 className="font-display text-lg font-semibold tracking-tight text-foreground">Class academic summary</h2>
         {data.classes.length === 0 ? (
           <EmptyState
             title="No classes in department"
@@ -122,7 +122,7 @@ export function HodAcademicsPage() {
       </div>
 
       <div className="space-y-3">
-        <h2 className="text-base font-semibold text-foreground">Assessments &amp; verification queue</h2>
+        <h2 className="font-display text-lg font-semibold tracking-tight text-foreground">Assessments &amp; verification queue</h2>
         {data.exams.length === 0 ? (
           <EmptyState
             title="No assessments recorded yet"

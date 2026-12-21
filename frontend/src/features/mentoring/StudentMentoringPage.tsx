@@ -50,7 +50,7 @@ export function StudentMentoringPage() {
           {sessions.map((session) => (
             <article
               key={session.id}
-              className="space-y-3 rounded-xl border border-border bg-surface p-4"
+              className="space-y-3 rounded-2xl border border-border bg-surface shadow-surface p-4"
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>

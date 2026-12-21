@@ -250,7 +250,7 @@ export function StudentDevelopmentPanel({
         </Notice>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface p-4 shadow-surface">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface shadow-surface p-4">
         <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by category">
           <button
             type="button"
@@ -305,7 +305,7 @@ export function StudentDevelopmentPanel({
           {filteredRecords.map((record) => (
             <article
               key={record.id}
-              className="rounded-xl border border-border bg-surface p-4 shadow-surface"
+              className="rounded-2xl border border-border bg-surface shadow-surface p-4"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="space-y-1">

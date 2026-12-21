@@ -192,11 +192,11 @@ export function AdminStudentImportPage() {
 
       <section
         aria-labelledby="import-step1-title"
-        className="space-y-4 rounded-xl border border-border bg-surface p-5 shadow-surface"
+        className="space-y-4 rounded-2xl border border-border bg-surface shadow-surface p-5 shadow-surface"
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 id="import-step1-title" className="text-base font-semibold text-foreground">
+            <h2 id="import-step1-title" className="font-display text-lg font-semibold tracking-tight text-foreground">
               Step 1 · Download template and upload roster
             </h2>
             <p className="mt-0.5 text-sm text-muted-foreground">
@@ -312,11 +312,11 @@ export function AdminStudentImportPage() {
       {preview ? (
         <section
           aria-labelledby="import-step2-title"
-          className="space-y-4 rounded-xl border border-border bg-surface p-5 shadow-surface"
+          className="space-y-4 rounded-2xl border border-border bg-surface shadow-surface p-5 shadow-surface"
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 id="import-step2-title" className="text-base font-semibold text-foreground">
+              <h2 id="import-step2-title" className="font-display text-lg font-semibold tracking-tight text-foreground">
                 Step 2 · Preview and validation ({preview.classSectionName})
               </h2>
               <p className="mt-0.5 text-sm text-muted-foreground">
@@ -409,11 +409,11 @@ export function AdminStudentImportPage() {
       {commitResult ? (
         <section
           aria-labelledby="import-step3-title"
-          className="space-y-4 rounded-xl border border-border bg-surface p-5 shadow-surface"
+          className="space-y-4 rounded-2xl border border-border bg-surface shadow-surface p-5 shadow-surface"
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 id="import-step3-title" className="text-base font-semibold text-foreground">
+              <h2 id="import-step3-title" className="font-display text-lg font-semibold tracking-tight text-foreground">
                 Step 3 · Import complete ({commitResult.classSectionName})
               </h2>
               <p className="mt-0.5 text-sm text-muted-foreground">

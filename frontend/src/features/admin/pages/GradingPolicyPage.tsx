@@ -184,7 +184,7 @@ export function GradingPolicyPage() {
       ) : null}
 
       <form onSubmit={(event) => void handleSubmit(event)} className="space-y-5">
-        <div className="grid gap-4 rounded-xl border border-border bg-surface p-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 rounded-2xl border border-border bg-surface shadow-surface p-5 sm:grid-cols-2 lg:grid-cols-4">
           <Field label="Pass minimum (%)" htmlFor="gp-pass-min" hint="Subject fails below this %">
             <input
               id="gp-pass-min"
@@ -243,7 +243,7 @@ export function GradingPolicyPage() {
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-base font-semibold text-foreground">Grade scale bands</h2>
+              <h2 className="font-display text-lg font-semibold tracking-tight text-foreground">Grade scale bands</h2>
               <p className="text-xs text-muted-foreground">
                 Non-overlapping percentage intervals · Last updated {formatDateTime(policy.updatedAt)}
               </p>

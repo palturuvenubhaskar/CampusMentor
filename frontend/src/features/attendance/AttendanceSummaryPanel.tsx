@@ -79,7 +79,7 @@ export function AttendanceSummaryPanel({ viewerRole, studentId }: AttendanceSumm
   return (
     <div className="space-y-5">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        <div className="rounded-xl border border-border bg-surface p-4">
+        <div className="rounded-2xl border border-border bg-surface shadow-surface p-4">
           <p className="text-xs font-medium text-muted-foreground">Official attendance</p>
           <p
             className={cn(
@@ -93,29 +93,29 @@ export function AttendanceSummaryPanel({ viewerRole, studentId }: AttendanceSumm
             Threshold {data.thresholdPercent}% · P / (P + A)
           </p>
         </div>
-        <div className="rounded-xl border border-border bg-surface p-4">
+        <div className="rounded-2xl border border-border bg-surface shadow-surface p-4">
           <p className="text-xs font-medium text-muted-foreground">Present (P)</p>
           <p className="mt-1 text-xl font-semibold tabular-nums text-success">{overall.presentCount}</p>
           <p className="mt-0.5 text-xs text-muted-foreground">Counted in denominator</p>
         </div>
-        <div className="rounded-xl border border-border bg-surface p-4">
+        <div className="rounded-2xl border border-border bg-surface shadow-surface p-4">
           <p className="text-xs font-medium text-muted-foreground">Absent (A)</p>
           <p className="mt-1 text-xl font-semibold tabular-nums text-destructive">{overall.absentCount}</p>
           <p className="mt-0.5 text-xs text-muted-foreground">Counted in denominator</p>
         </div>
-        <div className="rounded-xl border border-border bg-surface p-4">
+        <div className="rounded-2xl border border-border bg-surface shadow-surface p-4">
           <p className="text-xs font-medium text-muted-foreground">Approved Leave (L)</p>
           <p className="mt-1 text-xl font-semibold tabular-nums text-navy">{overall.approvedLeaveCount}</p>
           <p className="mt-0.5 text-xs text-muted-foreground">Shown separately, excluded</p>
         </div>
-        <div className="rounded-xl border border-border bg-surface p-4">
+        <div className="rounded-2xl border border-border bg-surface shadow-surface p-4">
           <p className="text-xs font-medium text-muted-foreground">Holiday (H)</p>
           <p className="mt-1 text-xl font-semibold tabular-nums text-warning">{overall.holidayCount}</p>
           <p className="mt-0.5 text-xs text-muted-foreground">Excluded from denominator</p>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-end gap-3 rounded-xl border border-border bg-surface p-3.5">
+      <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-border bg-surface shadow-surface p-3.5">
         {(viewerRole === 'STUDENT' || viewerRole === 'ADMIN') && data.availableEnrollments.length > 1 ? (
           <div className="min-w-[240px] flex-1">
             <label htmlFor="att-class-select" className="mb-1 block text-xs font-medium text-muted-foreground">

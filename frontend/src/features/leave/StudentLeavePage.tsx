@@ -164,9 +164,9 @@ export function StudentLeavePage() {
       ) : null}
 
       {formOpen ? (
-        <section aria-label="Submit leave request" className="rounded-xl border border-border bg-surface p-5 shadow-surface">
+        <section aria-label="Submit leave request" className="rounded-2xl border border-border bg-surface shadow-surface p-5 shadow-surface">
           <div className="mb-4">
-            <h2 className="text-base font-semibold text-foreground">Submit leave request</h2>
+            <h2 className="font-display text-lg font-semibold tracking-tight text-foreground">Submit leave request</h2>
             <p className="mt-0.5 text-sm text-muted-foreground">
               Approved leave is shown separately as L in attendance and does not count as absence.
             </p>
@@ -262,7 +262,7 @@ export function StudentLeavePage() {
         <>
           <div className="space-y-3 md:hidden">
             {requests.map((leave) => (
-              <div key={leave.id} className="space-y-3 rounded-xl border border-border bg-surface p-4">
+              <div key={leave.id} className="space-y-3 rounded-2xl border border-border bg-surface shadow-surface p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <p className="text-sm font-semibold text-foreground tabular-nums">

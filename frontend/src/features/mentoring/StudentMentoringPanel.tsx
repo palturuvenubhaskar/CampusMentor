@@ -156,9 +156,9 @@ export function StudentMentoringPanel({
       {formOpen && canWrite ? (
         <form
           onSubmit={(event) => void handleCreate(event)}
-          className="space-y-4 rounded-xl border border-border bg-surface p-5"
+          className="space-y-4 rounded-2xl border border-border bg-surface shadow-surface p-5"
         >
-          <h3 className="text-base font-semibold text-foreground">New mentoring session</h3>
+          <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">New mentoring session</h3>
           {error ? (
             <Notice tone="error" title="Could not save session" onDismiss={() => setError(null)}>
               {error}
@@ -301,7 +301,7 @@ export function StudentMentoringPanel({
           {sessions.map((session) => (
             <article
               key={session.id}
-              className="space-y-3 rounded-xl border border-border bg-surface p-4"
+              className="space-y-3 rounded-2xl border border-border bg-surface shadow-surface p-4"
             >
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>

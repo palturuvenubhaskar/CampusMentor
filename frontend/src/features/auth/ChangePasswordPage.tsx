@@ -6,6 +6,7 @@ import { inputClassName } from '@/components/ui/formStyles'
 import { Notice } from '@/components/ui/notice'
 import { useAuth } from '@/features/auth/auth-context'
 import { changePasswordRequest } from '@/features/auth/authApi'
+import { AuthShell } from '@/features/auth/AuthShell'
 import { errorMessage } from '@/lib/api/client'
 import { roleLabel } from '@/lib/format'
 
@@ -89,130 +90,141 @@ export function ChangePasswordPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
-      <div className="w-full max-w-md space-y-5">
-        <div className="flex items-center gap-2.5">
-          <div
-            aria-hidden="true"
-            className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy text-sm font-semibold text-white"
-          >
-            CM
-          </div>
-          <div>
-            <p translate="no" className="font-display text-sm font-semibold leading-tight text-navy">
-              CampusMentor
-            </p>
-            <p className="text-xs leading-tight text-muted-foreground">
-              {user.fullName} · {roleLabel(user.role)}
-            </p>
-          </div>
-        </div>
-
-        <section
-          aria-labelledby="change-password-title"
-          className="rounded-2xl border border-border bg-surface p-6 shadow-surface"
+    <AuthShell>
+      <div className="space-y-2">
+        <p className="text-xs font-semibold uppercase tracking-[0.1em] text-primary-dark">
+          Account security
+        </p>
+        <h1
+          id="change-password-title"
+          className="font-display text-3xl font-semibold tracking-[-0.03em] text-foreground"
         >
-          <h1 id="change-password-title" className="font-display text-xl font-semibold text-navy">
-            {forced ? 'Change your temporary password' : 'Change password'}
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {forced
-              ? 'Your account was issued a temporary password. Choose a new password before continuing.'
-              : 'Enter your current password, then choose a new one.'}
-          </p>
-          <p className="mt-1 text-xs text-muted-foreground">
-            Signed in as <span className="font-medium text-foreground">{user.username}</span>. New
-            password must be 10 to 100 characters with at least one letter and one digit.
-          </p>
-
-          {success ? (
-            <div className="mt-5 space-y-4">
-              <Notice tone="success" title="Password changed">
-                Use your new password the next time you sign in. Other active sessions for this
-                account have been signed out.
-              </Notice>
-              <Button type="button" onClick={goToDashboard}>
-                Continue to dashboard
-              </Button>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-4">
-              {error ? <Notice tone="error" title="Could not change password">{error}</Notice> : null}
-
-              <Field label="Current or temporary password" htmlFor="current-password" required error={fieldErrors.currentPassword}>
-                <input
-                  id="current-password"
-                  type="password"
-                  className={inputClassName}
-                  value={currentPassword}
-                  onChange={(event) => setCurrentPassword(event.target.value)}
-                  autoComplete="current-password"
-                  maxLength={200}
-                  required
-                  disabled={busy}
-                />
-              </Field>
-
-              <Field label="New password" htmlFor="new-password" required error={fieldErrors.newPassword}>
-                <input
-                  id="new-password"
-                  type="password"
-                  className={inputClassName}
-                  value={newPassword}
-                  onChange={(event) => setNewPassword(event.target.value)}
-                  autoComplete="new-password"
-                  maxLength={100}
-                  required
-                  disabled={busy}
-                />
-              </Field>
-
-              <Field label="Confirm new password" htmlFor="confirm-password" required error={fieldErrors.confirmPassword}>
-                <input
-                  id="confirm-password"
-                  type="password"
-                  className={inputClassName}
-                  value={confirmPassword}
-                  onChange={(event) => setConfirmPassword(event.target.value)}
-                  autoComplete="new-password"
-                  maxLength={100}
-                  required
-                  disabled={busy}
-                />
-              </Field>
-
-              <div className="flex flex-wrap items-center gap-2 pt-1">
-                <Button type="submit" disabled={busy || signingOut} aria-busy={busy}>
-                  {busy ? 'Changing password…' : 'Change password'}
-                </Button>
-                {!forced ? (
-                  <Button type="button" variant="outline" onClick={goToDashboard} disabled={busy || signingOut}>
-                    Cancel
-                  </Button>
-                ) : (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => void handleSignOut()}
-                    disabled={busy || signingOut}
-                    aria-busy={signingOut}
-                  >
-                    {signingOut ? 'Signing out…' : 'Sign out'}
-                  </Button>
-                )}
-              </div>
-            </form>
-          )}
-
-          {!forced && !success ? (
-            <p className="mt-4 border-t border-border pt-4 text-xs text-muted-foreground">
-              <Link to="/" className="font-medium text-primary-dark underline-offset-4 hover:underline">
-                Return to dashboard
-              </Link>
-            </p>
-          ) : null}
-        </section>
+          {forced ? 'Change your temporary password' : 'Change password'}
+        </h1>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          {forced
+            ? 'Your account was issued a temporary password. Choose a new password before continuing.'
+            : 'Enter your current password, then choose a new one.'}
+        </p>
       </div>
-    </main>
+
+      <section
+        aria-labelledby="change-password-section-title"
+        className="rounded-2xl border border-border bg-surface p-6 shadow-surface"
+      >
+        <h2 id="change-password-section-title" className="sr-only">
+          Change password form
+        </h2>
+        <div className="mb-5 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-secondary/70 px-3.5 py-2.5 text-xs text-muted-foreground">
+          <span className="font-semibold text-foreground">{user.fullName}</span>
+          <span aria-hidden="true">·</span>
+          <span>{roleLabel(user.role)}</span>
+          <span aria-hidden="true">·</span>
+          <span>
+            Username <span className="font-medium text-foreground">{user.username}</span>
+          </span>
+        </div>
+        <p className="mb-4 text-xs leading-relaxed text-muted-foreground">
+          New password must be 10 to 100 characters with at least one letter and one digit.
+        </p>
+
+        {success ? (
+          <div className="space-y-4">
+            <Notice tone="success" title="Password changed">
+              Use your new password the next time you sign in. Other active sessions for this
+              account have been signed out.
+            </Notice>
+            <Button type="button" onClick={goToDashboard}>
+              Continue to dashboard
+            </Button>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} noValidate className="space-y-4">
+            {error ? <Notice tone="error" title="Could not change password">{error}</Notice> : null}
+
+            <Field
+              label="Current or temporary password"
+              htmlFor="current-password"
+              required
+              error={fieldErrors.currentPassword}
+            >
+              <input
+                id="current-password"
+                type="password"
+                className={inputClassName}
+                value={currentPassword}
+                onChange={(event) => setCurrentPassword(event.target.value)}
+                autoComplete="current-password"
+                maxLength={200}
+                required
+                disabled={busy}
+              />
+            </Field>
+
+            <Field label="New password" htmlFor="new-password" required error={fieldErrors.newPassword}>
+              <input
+                id="new-password"
+                type="password"
+                className={inputClassName}
+                value={newPassword}
+                onChange={(event) => setNewPassword(event.target.value)}
+                autoComplete="new-password"
+                maxLength={100}
+                required
+                disabled={busy}
+              />
+            </Field>
+
+            <Field
+              label="Confirm new password"
+              htmlFor="confirm-password"
+              required
+              error={fieldErrors.confirmPassword}
+            >
+              <input
+                id="confirm-password"
+                type="password"
+                className={inputClassName}
+                value={confirmPassword}
+                onChange={(event) => setConfirmPassword(event.target.value)}
+                autoComplete="new-password"
+                maxLength={100}
+                required
+                disabled={busy}
+              />
+            </Field>
+
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <Button type="submit" disabled={busy || signingOut} aria-busy={busy}>
+                {busy ? 'Changing password…' : 'Change password'}
+              </Button>
+              {!forced ? (
+                <Button type="button" variant="outline" onClick={goToDashboard} disabled={busy || signingOut}>
+                  Cancel
+                </Button>
+              ) : (
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => void handleSignOut()}
+                  disabled={busy || signingOut}
+                  aria-busy={signingOut}
+                >
+                  {signingOut ? 'Signing out…' : 'Sign out'}
+                </Button>
+              )}
+            </div>
+          </form>
+        )}
+
+        {!forced && !success ? (
+          <p className="mt-4 border-t border-border pt-4 text-xs text-muted-foreground">
+            <Link to="/" className="font-semibold text-primary-dark underline-offset-4 hover:underline">
+              Return to dashboard
+            </Link>
+          </p>
+        ) : null}
+      </section>
+    </AuthShell>
   )
 }

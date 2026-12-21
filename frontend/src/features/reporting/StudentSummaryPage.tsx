@@ -135,7 +135,7 @@ export function StudentSummaryPage({ viewerRole }: StudentSummaryPageProps) {
       ) : null}
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-border bg-surface p-4 shadow-surface">
+        <div className="rounded-2xl border border-border bg-surface shadow-surface p-4">
           <p className="text-xs font-medium text-muted-foreground">Official attendance</p>
           <p className="mt-1 text-xl font-semibold tabular-nums text-foreground">
             {summary.overallAttendance.officialPercentage === null
@@ -149,7 +149,7 @@ export function StudentSummaryPage({ viewerRole }: StudentSummaryPageProps) {
           </p>
         </div>
 
-        <div className="rounded-xl border border-border bg-surface p-4 shadow-surface">
+        <div className="rounded-2xl border border-border bg-surface shadow-surface p-4">
           <p className="text-xs font-medium text-muted-foreground">Cumulative CGPA</p>
           <p className="mt-1 text-xl font-semibold tabular-nums text-foreground">
             {summary.academics.cgpa === null ? 'Pending' : summary.academics.cgpa.toFixed(2)}
@@ -159,7 +159,7 @@ export function StudentSummaryPage({ viewerRole }: StudentSummaryPageProps) {
           </p>
         </div>
 
-        <div className="rounded-xl border border-border bg-surface p-4 shadow-surface">
+        <div className="rounded-2xl border border-border bg-surface shadow-surface p-4">
           <p className="text-xs font-medium text-muted-foreground">Open backlogs</p>
           <p className="mt-1 text-xl font-semibold tabular-nums text-foreground">
             {summary.academics.openBacklogCount}
@@ -167,7 +167,7 @@ export function StudentSummaryPage({ viewerRole }: StudentSummaryPageProps) {
           <p className="mt-1 text-xs text-muted-foreground">Across all enrolled semesters</p>
         </div>
 
-        <div className="rounded-xl border border-border bg-surface p-4 shadow-surface">
+        <div className="rounded-2xl border border-border bg-surface shadow-surface p-4">
           <p className="text-xs font-medium text-muted-foreground">Development records</p>
           <p className="mt-1 text-xl font-semibold tabular-nums text-foreground">
             {summary.developmentRecords.length}
@@ -220,7 +220,7 @@ export function StudentSummaryPage({ viewerRole }: StudentSummaryPageProps) {
             {summary.academics.semesters.map((sem) => (
               <div
                 key={sem.classSectionId}
-                className="rounded-xl border border-border bg-surface p-4 shadow-surface"
+                className="rounded-2xl border border-border bg-surface shadow-surface p-4"
               >
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <div>
@@ -244,20 +244,28 @@ export function StudentSummaryPage({ viewerRole }: StudentSummaryPageProps) {
                     <Th>Result</Th>
                   </TableHead>
                   <TableBody>
-                    {sem.subjects.map((sub) => (
-                      <tr key={sub.subjectOfferingId}>
-                        <Td className="font-mono text-xs">{sub.subjectCode}</Td>
-                        <Td>{sub.subjectName}</Td>
-                        <Td className="tabular-nums">{sub.credits}</Td>
-                        <Td className="tabular-nums">
-                          {sub.evaluated && sub.percentage !== null ? `${sub.percentage}%` : 'Pending'}
-                        </Td>
-                        <Td>{sub.evaluated ? dash(sub.letterGrade) : '—'}</Td>
-                        <Td>
-                          {!sub.evaluated ? 'Pending' : sub.passed ? 'Pass' : 'Fail / Backlog'}
+                    {sem.subjects.length === 0 ? (
+                      <tr>
+                        <Td colSpan={6} className="py-6 text-center text-muted-foreground">
+                          No subjects added for this class yet.
                         </Td>
                       </tr>
-                    ))}
+                    ) : (
+                      sem.subjects.map((sub) => (
+                        <tr key={sub.subjectOfferingId}>
+                          <Td className="font-mono text-xs">{sub.subjectCode}</Td>
+                          <Td>{sub.subjectName}</Td>
+                          <Td className="tabular-nums">{sub.credits}</Td>
+                          <Td className="tabular-nums">
+                            {sub.evaluated && sub.percentage !== null ? `${sub.percentage}%` : 'Pending'}
+                          </Td>
+                          <Td>{sub.evaluated ? dash(sub.letterGrade) : '—'}</Td>
+                          <Td>
+                            {!sub.evaluated ? 'Pending' : sub.passed ? 'Pass' : 'Fail / Backlog'}
+                          </Td>
+                        </tr>
+                      ))
+                    )}
                   </TableBody>
                 </DataTable>
               </div>

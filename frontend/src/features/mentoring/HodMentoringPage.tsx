@@ -60,7 +60,7 @@ export function HodMentoringPage() {
         description={`${deptQuery.data?.departmentName ?? 'Department'} · Read-only supervision of mentoring sessions and follow-ups.`}
       />
 
-      <div className="rounded-xl border border-border bg-surface p-3.5">
+      <div className="rounded-2xl border border-border bg-surface shadow-surface p-3.5">
         <div className="max-w-xs">
           <label htmlFor="hod-mentoring-class" className="mb-1 block text-xs font-medium text-muted-foreground">
             Class

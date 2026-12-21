@@ -3,17 +3,22 @@ import { cn } from '@/lib/utils'
 
 export function DataTable({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-border bg-surface">
-      <table aria-label={label} className="w-full min-w-[680px] border-collapse text-left text-sm">
-        {children}
-      </table>
+    <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-surface">
+      <div className="overflow-x-auto">
+        <table
+          aria-label={label}
+          className="w-full min-w-[680px] border-collapse text-left text-sm [&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-secondary/50"
+        >
+          {children}
+        </table>
+      </div>
     </div>
   )
 }
 
 export function TableHead({ children }: { children: ReactNode }) {
   return (
-    <thead className="border-b border-border bg-secondary/60">
+    <thead className="border-b border-border bg-secondary/70">
       <tr>{children}</tr>
     </thead>
   )
@@ -32,7 +37,7 @@ export function Th({
     <th
       scope="col"
       className={cn(
-        'whitespace-nowrap px-4 py-2.5 text-xs font-semibold text-muted-foreground',
+        'whitespace-nowrap px-4 py-3 text-xs font-semibold tracking-[0.01em] text-muted-foreground',
         numeric && 'text-right',
         className,
       )}
@@ -60,7 +65,11 @@ export function Td({
   return (
     <td
       colSpan={colSpan}
-      className={cn('px-4 py-2.5 align-middle text-foreground', numeric && 'text-right tabular-nums', className)}
+      className={cn(
+        'px-4 py-3 align-middle text-sm text-foreground',
+        numeric && 'text-right tabular-nums',
+        className,
+      )}
     >
       {children}
     </td>

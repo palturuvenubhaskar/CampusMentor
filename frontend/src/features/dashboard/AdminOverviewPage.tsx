@@ -1,8 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
+import { Building2, GraduationCap, ShieldCheck, UserRound } from 'lucide-react'
 import { Notice } from '@/components/ui/notice'
 import { PageHeader } from '@/components/ui/page-header'
 import { ErrorState, LoadingState } from '@/components/ui/state'
+import { StatCard } from '@/components/ui/stat-card'
 import { StatusBadge } from '@/components/ui/status-badge'
 import { DataTable, TableBody, TableHead, Td, Th } from '@/components/ui/table'
 import {
@@ -257,6 +259,41 @@ export function AdminOverviewPage() {
         description="Set up the institution and keep role assignments current. Counts come from live records."
       />
 
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        <StatCard
+          icon={Building2}
+          tone="primary"
+          label="Active departments"
+          value={activeDepartments.length}
+          hint={`${departmentsWithHod.length} of ${activeDepartments.length} have an assigned HOD`}
+        />
+        <StatCard
+          icon={GraduationCap}
+          tone="primary"
+          label="Active classes"
+          value={activeClasses.length}
+          hint={`${classesWithMentor.length} of ${activeClasses.length} have a Class Mentor`}
+        />
+        <StatCard
+          icon={UserRound}
+          tone="primary"
+          label="Active students"
+          value={activeStudents.length}
+          hint={`${activeStudents.length} of ${students.length} student records active`}
+        />
+        <StatCard
+          icon={ShieldCheck}
+          tone={attention.length === 0 ? 'success' : 'warning'}
+          label="Setup items needing attention"
+          value={attention.length}
+          hint={
+            attention.length === 0
+              ? 'All active assignments and accounts are ready.'
+              : 'Review the setup checklist below.'
+          }
+        />
+      </div>
+
       {attention.length === 0 ? (
         <Notice tone="success" title="No setup gaps detected">
           Every active department has a HOD, every active class has a Class Mentor, and no active
@@ -281,7 +318,12 @@ export function AdminOverviewPage() {
       )}
 
       <div className="space-y-3">
-        <h2 className="text-base font-semibold text-foreground">Setup status</h2>
+        <div>
+          <h2 className="font-display text-lg font-semibold tracking-tight text-foreground">Setup status</h2>
+          <p className="text-sm text-muted-foreground">
+            Institution records in build order, with live completion counts.
+          </p>
+        </div>
         <DataTable label="Institution setup status">
           <TableHead>
             <Th>Setup area</Th>
@@ -314,12 +356,14 @@ export function AdminOverviewPage() {
       {pilotMetricsQuery.data ? (
         <div className="space-y-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-base font-semibold text-foreground">
-              Operational & pilot readiness measures
-            </h2>
-            <p className="text-xs text-muted-foreground">
-              Measured from live records at {formatDateTime(pilotMetricsQuery.data.measuredAt)}
-            </p>
+            <div>
+              <h2 className="font-display text-lg font-semibold tracking-tight text-foreground">
+                Operational and pilot readiness measures
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                Measured from live records at {formatDateTime(pilotMetricsQuery.data.measuredAt)}
+              </p>
+            </div>
           </div>
           <DataTable label="Operational and pilot readiness measures">
             <TableHead>

@@ -46,7 +46,7 @@ export function Modal({ title, description, onClose, size = 'md', children }: Mo
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-navy/45 p-4 backdrop-blur-[2px]"
       role="presentation"
       onClick={onClose}
     >
@@ -58,14 +58,14 @@ export function Modal({ title, description, onClose, size = 'md', children }: Mo
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
         className={cn(
-          'flex max-h-[90vh] w-full flex-col rounded-xl border border-border bg-surface shadow-surface focus:outline-none',
+          'flex max-h-[90vh] w-full flex-col rounded-2xl border border-border bg-surface shadow-raised focus:outline-none',
           SIZE_CLASSES[size],
         )}
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-border px-5 py-4">
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-border px-6 py-4">
           <div className="min-w-0">
-            <h2 id={titleId} className="text-base font-semibold text-foreground">
+            <h2 id={titleId} className="font-display text-lg font-semibold tracking-tight text-foreground">
               {title}
             </h2>
             {description ? (
@@ -78,12 +78,12 @@ export function Modal({ title, description, onClose, size = 'md', children }: Mo
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="shrink-0 rounded-md p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            className="-mr-1 shrink-0 rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
-        <div className="overflow-y-auto p-5">{children}</div>
+        <div className="overflow-y-auto p-6">{children}</div>
       </div>
     </div>
   )

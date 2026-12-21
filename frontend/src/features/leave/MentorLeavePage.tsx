@@ -152,7 +152,7 @@ export function MentorLeavePage() {
         </Notice>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface p-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface shadow-surface p-3.5">
         <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter leave requests">
           {tabs.map((item) => (
             <button
@@ -466,7 +466,7 @@ function MentorLeaveReviewModal({
         </dl>
 
         {leave.status === 'PENDING' ? (
-          <div className="space-y-4 rounded-lg border border-border bg-surface p-4">
+          <div className="space-y-4 rounded-2xl border border-border bg-surface shadow-surface p-4">
             <h3 className="text-sm font-semibold text-foreground">Mentor decision</h3>
             <Field
               label="Decision remarks"
@@ -519,7 +519,7 @@ function MentorLeaveReviewModal({
                 return (
                   <div
                     key={conflict.id}
-                    className="grid gap-3 rounded-lg border border-border bg-surface p-3 md:grid-cols-[140px_180px_1fr_auto] md:items-end"
+                    className="grid gap-3 rounded-2xl border border-border bg-surface shadow-surface p-3 md:grid-cols-[140px_180px_1fr_auto] md:items-end"
                   >
                     <div>
                       <p className="text-xs font-medium text-muted-foreground">Date &amp; existing</p>
@@ -594,7 +594,7 @@ function MentorLeaveReviewModal({
         ) : null}
 
         {leave.status === 'APPROVED' ? (
-          <div className="space-y-4 rounded-lg border border-border bg-surface p-4">
+          <div className="space-y-4 rounded-2xl border border-border bg-surface shadow-surface p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-semibold text-foreground">Approved leave adjustments</h3>
               <Button

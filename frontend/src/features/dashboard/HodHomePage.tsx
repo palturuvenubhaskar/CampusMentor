@@ -1,8 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
+import { Building2, GraduationCap, TriangleAlert, Users } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { PageHeader } from '@/components/ui/page-header'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/state'
+import { StatCard } from '@/components/ui/stat-card'
 import { StatusBadge } from '@/components/ui/status-badge'
 import { DataTable, TableBody, TableHead, Td, Th } from '@/components/ui/table'
 import { getHodDepartment } from '@/features/dashboard/dashboardApi'
@@ -43,6 +45,7 @@ export function HodHomePage() {
   }
 
   const overview = query.data
+  const classesWithoutMentor = overview.classes.filter((classSection) => !classSection.mentorName).length
 
   return (
     <section aria-labelledby="hod-department-title" className="space-y-6">
@@ -52,27 +55,25 @@ export function HodHomePage() {
         description={`Department ${overview.departmentCode} · HOD: ${overview.hodFullName} (${overview.hodUsername})`}
         actions={
           <div className="flex flex-wrap items-center gap-2">
-            <Button variant="outline" size="sm" asChild>
-              <Link to="/hod/academics">Academics</Link>
-            </Button>
-            <Button variant="outline" size="sm" asChild>
-              <Link to="/hod/leave">Leave requests</Link>
-            </Button>
-            <Button variant="outline" size="sm" asChild>
-              <Link to="/hod/mentoring">Mentoring</Link>
+            <Button size="sm" asChild>
+              <Link to="/hod/students">View department students</Link>
             </Button>
             <Button variant="outline" size="sm" asChild>
               <Link to="/hod/reports">Reports</Link>
-            </Button>
-            <Button variant="outline" size="sm" asChild>
-              <Link to="/hod/students">View department students</Link>
             </Button>
           </div>
         }
       />
 
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        <StatCard icon={Building2} tone="primary" label="Branches" value={overview.branches.length} hint="Branches offered by this department" />
+        <StatCard icon={GraduationCap} tone="primary" label="Classes" value={overview.classes.length} hint="Active and inactive class records" />
+        <StatCard icon={TriangleAlert} tone={classesWithoutMentor > 0 ? 'warning' : 'success'} label="Classes without a mentor" value={classesWithoutMentor} hint="Assigned by the administrator" />
+        <StatCard icon={Users} tone="primary" label="Faculty accounts" value={overview.faculty.length} hint="HOD and Class Mentor accounts in scope" />
+      </div>
+
       <div className="space-y-3">
-        <h2 className="text-base font-semibold text-foreground">Branches</h2>
+        <h2 className="font-display text-lg font-semibold tracking-tight text-foreground">Branches</h2>
         {overview.branches.length === 0 ? (
           <EmptyState
             title="No branches in this department"
@@ -101,7 +102,7 @@ export function HodHomePage() {
       </div>
 
       <div className="space-y-3">
-        <h2 className="text-base font-semibold text-foreground">Classes</h2>
+        <h2 className="font-display text-lg font-semibold tracking-tight text-foreground">Classes</h2>
         {overview.classes.length === 0 ? (
           <EmptyState
             title="No classes in this department"
@@ -148,7 +149,7 @@ export function HodHomePage() {
       </div>
 
       <div className="space-y-3">
-        <h2 className="text-base font-semibold text-foreground">Faculty</h2>
+        <h2 className="font-display text-lg font-semibold tracking-tight text-foreground">Faculty</h2>
         {overview.faculty.length === 0 ? (
           <EmptyState
             title="No faculty accounts in this department"
