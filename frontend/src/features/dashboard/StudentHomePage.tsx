@@ -57,7 +57,7 @@ export function StudentHomePage() {
         actions={<StatusBadge active={profile.active} />}
       />
 
-      <div className="rounded-2xl border border-border bg-surface p-5 shadow-surface sm:p-6">
+      <div className="rounded-2xl border border-border bg-surface p-4 shadow-surface sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex min-w-0 items-center gap-3.5">
             <span
@@ -111,7 +111,7 @@ export function StudentHomePage() {
         </dl>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <Link
           to="/student/attendance"
           className="block rounded-2xl transition-shadow hover:shadow-raised"
@@ -142,7 +142,7 @@ export function StudentHomePage() {
         <h2 className="font-display text-base font-semibold tracking-tight text-foreground">
           Personal details on file
         </h2>
-        <dl className="mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:gap-x-8 lg:grid-cols-4">
           <div>
             <dt className="text-xs font-medium text-muted-foreground">Date of birth</dt>
             <dd className="mt-1 text-sm tabular-nums text-foreground">{formatDateOnly(profile.dateOfBirth)}</dd>
@@ -159,7 +159,7 @@ export function StudentHomePage() {
             <dt className="text-xs font-medium text-muted-foreground">Email</dt>
             <dd className="mt-1 truncate text-sm text-foreground">{dash(profile.email)}</dd>
           </div>
-          <div className="sm:col-span-2 lg:col-span-4">
+          <div className="col-span-2 lg:col-span-4">
             <dt className="text-xs font-medium text-muted-foreground">Address</dt>
             <dd className="mt-1 text-sm text-foreground">{dash(profile.address)}</dd>
           </div>

@@ -30,7 +30,7 @@ interface StatCardProps {
 /** Compact metric tile used on role dashboards; values must come from live records. */
 export function StatCard({ label, value, hint, tone = 'default', icon: Icon }: StatCardProps) {
   return (
-    <div className="rounded-2xl border border-border bg-surface p-4 shadow-surface">
+    <div className="rounded-2xl border border-border bg-surface p-3.5 shadow-surface sm:p-4">
       <div className="flex items-start justify-between gap-2">
         <p className="text-xs font-medium text-muted-foreground">{label}</p>
         {Icon ? (
@@ -41,7 +41,7 @@ export function StatCard({ label, value, hint, tone = 'default', icon: Icon }: S
           </span>
         ) : null}
       </div>
-      <p className={cn('mt-2 text-2xl font-semibold leading-none tracking-tight tabular-nums', VALUE_TONES[tone])}>
+      <p className={cn('mt-2 text-xl font-semibold leading-none tracking-tight tabular-nums sm:text-2xl', VALUE_TONES[tone])}>
         {value}
       </p>
       {hint ? <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{hint}</p> : null}

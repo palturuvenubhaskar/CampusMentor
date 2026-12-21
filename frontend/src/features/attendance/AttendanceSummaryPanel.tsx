@@ -78,12 +78,12 @@ export function AttendanceSummaryPanel({ viewerRole, studentId }: AttendanceSumm
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        <div className="rounded-2xl border border-border bg-surface shadow-surface p-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+        <div className="col-span-2 rounded-2xl border border-border bg-surface p-3.5 shadow-surface sm:p-4 lg:col-span-1">
           <p className="text-xs font-medium text-muted-foreground">Official attendance</p>
           <p
             className={cn(
-              'mt-1 text-xl font-semibold tabular-nums',
+              'mt-1 text-2xl font-semibold tabular-nums lg:text-xl',
               overall.belowThreshold ? 'text-destructive' : 'text-navy',
             )}
           >
@@ -93,31 +93,31 @@ export function AttendanceSummaryPanel({ viewerRole, studentId }: AttendanceSumm
             Threshold {data.thresholdPercent}% · P / (P + A)
           </p>
         </div>
-        <div className="rounded-2xl border border-border bg-surface shadow-surface p-4">
+        <div className="rounded-2xl border border-border bg-surface p-3.5 shadow-surface sm:p-4">
           <p className="text-xs font-medium text-muted-foreground">Present (P)</p>
           <p className="mt-1 text-xl font-semibold tabular-nums text-success">{overall.presentCount}</p>
           <p className="mt-0.5 text-xs text-muted-foreground">Counted in denominator</p>
         </div>
-        <div className="rounded-2xl border border-border bg-surface shadow-surface p-4">
+        <div className="rounded-2xl border border-border bg-surface p-3.5 shadow-surface sm:p-4">
           <p className="text-xs font-medium text-muted-foreground">Absent (A)</p>
           <p className="mt-1 text-xl font-semibold tabular-nums text-destructive">{overall.absentCount}</p>
           <p className="mt-0.5 text-xs text-muted-foreground">Counted in denominator</p>
         </div>
-        <div className="rounded-2xl border border-border bg-surface shadow-surface p-4">
+        <div className="rounded-2xl border border-border bg-surface p-3.5 shadow-surface sm:p-4">
           <p className="text-xs font-medium text-muted-foreground">Approved Leave (L)</p>
           <p className="mt-1 text-xl font-semibold tabular-nums text-navy">{overall.approvedLeaveCount}</p>
           <p className="mt-0.5 text-xs text-muted-foreground">Shown separately, excluded</p>
         </div>
-        <div className="rounded-2xl border border-border bg-surface shadow-surface p-4">
+        <div className="rounded-2xl border border-border bg-surface p-3.5 shadow-surface sm:p-4">
           <p className="text-xs font-medium text-muted-foreground">Holiday (H)</p>
           <p className="mt-1 text-xl font-semibold tabular-nums text-warning">{overall.holidayCount}</p>
           <p className="mt-0.5 text-xs text-muted-foreground">Excluded from denominator</p>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-border bg-surface shadow-surface p-3.5">
+      <div className="grid grid-cols-2 gap-3 rounded-2xl border border-border bg-surface p-3.5 shadow-surface sm:flex sm:flex-wrap sm:items-end">
         {(viewerRole === 'STUDENT' || viewerRole === 'ADMIN') && data.availableEnrollments.length > 1 ? (
-          <div className="min-w-[240px] flex-1">
+          <div className="col-span-2 min-w-0 sm:min-w-[240px] sm:flex-1">
             <label htmlFor="att-class-select" className="mb-1 block text-xs font-medium text-muted-foreground">
               Class / semester
             </label>
@@ -136,7 +136,7 @@ export function AttendanceSummaryPanel({ viewerRole, studentId }: AttendanceSumm
           </div>
         ) : null}
 
-        <div className="w-40">
+        <div className="min-w-0 sm:w-40">
           <label htmlFor="att-month-select" className="mb-1 block text-xs font-medium text-muted-foreground">
             Month
           </label>
@@ -153,7 +153,7 @@ export function AttendanceSummaryPanel({ viewerRole, studentId }: AttendanceSumm
             ))}
           </select>
         </div>
-        <div className="w-28">
+        <div className="min-w-0 sm:w-28">
           <label htmlFor="att-year-select" className="mb-1 block text-xs font-medium text-muted-foreground">
             Year
           </label>

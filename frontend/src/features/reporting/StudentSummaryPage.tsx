@@ -134,8 +134,8 @@ export function StudentSummaryPage({ viewerRole }: StudentSummaryPageProps) {
         </Notice>
       ) : null}
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-border bg-surface shadow-surface p-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="rounded-2xl border border-border bg-surface shadow-surface p-3.5 sm:p-4">
           <p className="text-xs font-medium text-muted-foreground">Official attendance</p>
           <p className="mt-1 text-xl font-semibold tabular-nums text-foreground">
             {summary.overallAttendance.officialPercentage === null
@@ -149,7 +149,7 @@ export function StudentSummaryPage({ viewerRole }: StudentSummaryPageProps) {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-border bg-surface shadow-surface p-4">
+        <div className="rounded-2xl border border-border bg-surface p-3.5 shadow-surface sm:p-4">
           <p className="text-xs font-medium text-muted-foreground">Cumulative CGPA</p>
           <p className="mt-1 text-xl font-semibold tabular-nums text-foreground">
             {summary.academics.cgpa === null ? 'Pending' : summary.academics.cgpa.toFixed(2)}
@@ -159,7 +159,7 @@ export function StudentSummaryPage({ viewerRole }: StudentSummaryPageProps) {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-border bg-surface shadow-surface p-4">
+        <div className="rounded-2xl border border-border bg-surface p-3.5 shadow-surface sm:p-4">
           <p className="text-xs font-medium text-muted-foreground">Open backlogs</p>
           <p className="mt-1 text-xl font-semibold tabular-nums text-foreground">
             {summary.academics.openBacklogCount}
@@ -167,7 +167,7 @@ export function StudentSummaryPage({ viewerRole }: StudentSummaryPageProps) {
           <p className="mt-1 text-xs text-muted-foreground">Across all enrolled semesters</p>
         </div>
 
-        <div className="rounded-2xl border border-border bg-surface shadow-surface p-4">
+        <div className="rounded-2xl border border-border bg-surface p-3.5 shadow-surface sm:p-4">
           <p className="text-xs font-medium text-muted-foreground">Development records</p>
           <p className="mt-1 text-xl font-semibold tabular-nums text-foreground">
             {summary.developmentRecords.length}

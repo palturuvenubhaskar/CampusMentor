@@ -1,13 +1,68 @@
-import type { ReactNode } from 'react'
+import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-export function DataTable({ label, children }: { label: string; children: ReactNode }) {
+interface DataTableProps {
+  label: string
+  children: ReactNode
+  /**
+   * Stack rows into key/value cards on small screens (default). Set to false
+   * for spreadsheet-like grids that must stay horizontally scrollable.
+   */
+  stackOnMobile?: boolean
+}
+
+export function DataTable({ label, children, stackOnMobile = true }: DataTableProps) {
+  const containerRef = useRef<HTMLDivElement>(null)
+
+  useLayoutEffect(() => {
+    const table = containerRef.current?.querySelector('table')
+    if (!table) return
+    const headers = Array.from(table.querySelectorAll('thead th')).map((th) =>
+      (th.textContent ?? '').replace(/\s+/g, ' ').trim(),
+    )
+    table.querySelectorAll('tbody tr').forEach((row) => {
+      const cells = Array.from(row.children).filter(
+        (child): child is HTMLTableCellElement => child.tagName === 'TD',
+      )
+      if (cells.length === 1 && cells[0].colSpan > 1) {
+        row.setAttribute('data-stack-empty', '')
+        return
+      }
+      row.removeAttribute('data-stack-empty')
+      cells.forEach((cell, index) => {
+        const header = headers[index] ?? ''
+        cell.setAttribute('data-label', header)
+        cell.removeAttribute('data-primary')
+        cell.removeAttribute('data-action')
+        if (
+          index === 0 &&
+          !/^(row|#|s\.?\s*no\.?)$/i.test(header) &&
+          !cell.querySelector('input, select, textarea, button')
+        ) {
+          cell.setAttribute('data-primary', '')
+        }
+        if (/^(actions?|remove|profile)$/i.test(header) && cell.querySelector('button, a')) {
+          cell.setAttribute('data-action', '')
+        }
+      })
+    })
+  })
+
   return (
     <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-surface">
-      <div className="overflow-x-auto">
+      <div
+        ref={containerRef}
+        className="overflow-x-auto"
+        tabIndex={stackOnMobile ? undefined : 0}
+        role={stackOnMobile ? undefined : 'region'}
+        aria-label={stackOnMobile ? undefined : label}
+      >
         <table
           aria-label={label}
-          className="w-full min-w-[680px] border-collapse text-left text-sm [&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-secondary/50"
+          className={cn(
+            'w-full min-w-[680px] border-collapse text-left text-sm [&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-secondary/50',
+            stackOnMobile && 'responsive-table',
+          )}
         >
           {children}
         </table>

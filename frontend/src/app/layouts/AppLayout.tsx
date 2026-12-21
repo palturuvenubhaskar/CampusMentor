@@ -181,7 +181,7 @@ function SidebarLink({ item, onNavigate }: { item: NavItem; onNavigate: () => vo
       onClick={onNavigate}
       className={({ isActive }) =>
         cn(
-          'group flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40',
+          'group flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 lg:py-2',
           isActive
             ? 'bg-primary-soft font-semibold text-primary-dark'
             : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
@@ -219,8 +219,8 @@ function SidebarNav({
   const [openHeading, setOpenHeading] = useState<string | null>(initialOpen?.heading ?? null)
 
   return (
-    <nav aria-label="Primary" className="flex-1 overflow-y-auto px-3 py-4">
-      <div className="space-y-3">
+    <nav aria-label="Primary" className="flex-1 overflow-y-auto overscroll-contain px-3 py-3 lg:py-4">
+      <div className="space-y-2 lg:space-y-3">
         {groups.map((group) => {
           if (group.items.length === 1) {
             return (
@@ -240,7 +240,7 @@ function SidebarNav({
                 aria-expanded={expanded}
                 aria-controls={groupId}
                 className={cn(
-                  'flex w-full items-center justify-between gap-2 rounded-lg px-3 py-1.5 text-left text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40',
+                  'flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-[11px] font-semibold uppercase tracking-[0.08em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 lg:py-1.5',
                   hasActiveItem
                     ? 'text-foreground'
                     : 'text-muted-foreground/80 hover:bg-secondary hover:text-foreground',
@@ -296,17 +296,24 @@ export function AppLayout() {
   const navigate = useNavigate()
   const location = useLocation()
   const [signingOut, setSigningOut] = useState(false)
-  const [mobileNavOpen, setMobileNavOpen] = useState(false)
+  const [mobileNavPath, setMobileNavPath] = useState<string | null>(null)
+  const mobileNavOpen = mobileNavPath === location.pathname
+  const setMobileNavOpen = (open: boolean) => setMobileNavPath(open ? location.pathname : null)
 
   useEffect(() => {
     if (!mobileNavOpen) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
-        setMobileNavOpen(false)
+        setMobileNavPath(null)
       }
     }
     document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      document.body.style.overflow = previousOverflow
+    }
   }, [mobileNavOpen])
 
   if (!user) {
@@ -349,14 +356,14 @@ export function AppLayout() {
         <button
           type="button"
           aria-label="Close navigation"
-          className="fixed inset-0 z-40 bg-navy/40 backdrop-blur-[2px] lg:hidden"
+          className="fixed inset-0 z-40 bg-navy/45 lg:hidden"
           onClick={() => setMobileNavOpen(false)}
         />
       ) : null}
 
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-50 flex w-72 max-w-[86vw] -translate-x-full flex-col border-r border-border bg-surface transition-transform duration-200 ease-out lg:sticky lg:top-0 lg:z-auto lg:h-screen lg:w-auto lg:max-w-none lg:translate-x-0',
+          'fixed inset-y-0 left-0 z-50 flex w-72 max-w-[88vw] -translate-x-full flex-col border-r border-border bg-surface transition-transform duration-200 ease-out lg:sticky lg:top-0 lg:z-auto lg:h-screen lg:w-auto lg:max-w-none lg:translate-x-0',
           mobileNavOpen && 'translate-x-0 shadow-raised',
         )}
       >
@@ -414,35 +421,58 @@ export function AppLayout() {
           onNavigate={() => setMobileNavOpen(false)}
         />
 
-        <div className="border-t border-border px-4 py-2.5">
-          <p className="truncate text-xs text-muted-foreground">
+        <div className="border-t border-border px-3 py-2.5">
+          <p className="truncate px-1 text-xs text-muted-foreground">
             Signed in as <span className="font-medium text-foreground">{user.username}</span>
           </p>
+          <div className="mt-2 space-y-1 sm:hidden">
+            <Link
+              to="/change-password"
+              className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            >
+              <KeyRound className="h-4 w-4 shrink-0" aria-hidden="true" />
+              Change password
+            </Link>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => {
+                setMobileNavOpen(false)
+                void handleSignOut()
+              }}
+              disabled={signingOut}
+              aria-busy={signingOut}
+              className="w-full justify-start"
+            >
+              <LogOut className="h-4 w-4" aria-hidden="true" />
+              {signingOut ? 'Signing out…' : 'Sign out'}
+            </Button>
+          </div>
         </div>
       </aside>
 
       <div className="flex min-w-0 flex-col">
-        <header className="sticky top-0 z-30 flex min-h-16 flex-wrap items-center justify-between gap-2 border-b border-border bg-surface/95 px-4 py-2.5 backdrop-blur-sm sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-border bg-surface px-3 sm:h-auto sm:min-h-16 sm:px-6 sm:py-2.5 lg:px-8">
           <div className="flex min-w-0 items-center gap-2.5">
             <button
               type="button"
               aria-label="Open navigation"
               aria-expanded={mobileNavOpen}
               onClick={() => setMobileNavOpen(true)}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl border border-border bg-surface shadow-surface text-foreground hover:bg-secondary lg:hidden"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-foreground shadow-surface transition-colors hover:bg-secondary sm:h-9 sm:w-9 sm:rounded-2xl lg:hidden"
             >
-              <Menu className="h-4 w-4" aria-hidden="true" />
+              <Menu className="h-[18px] w-[18px]" aria-hidden="true" />
             </button>
             <div className="min-w-0">
               <p className="truncate text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground/75">
                 {activeNav?.heading ?? roleLabel(user.role)}
               </p>
-              <p className="truncate text-sm font-semibold text-foreground">
+              <p className="truncate text-sm font-semibold leading-tight text-foreground">
                 {activeNav?.label ?? 'CampusMentor'}
               </p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <div className="hidden shrink-0 items-center gap-1.5 sm:flex sm:gap-2">
             <Link
               to="/change-password"
               className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
@@ -463,8 +493,8 @@ export function AppLayout() {
             </Button>
           </div>
         </header>
-        <main id="main-content" className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-          <div className="mx-auto w-full max-w-[86rem] space-y-6">
+        <main id="main-content" className="flex-1 px-4 py-5 pb-10 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
+          <div className="mx-auto w-full max-w-[86rem] space-y-5 sm:space-y-6">
             <Outlet />
           </div>
         </main>

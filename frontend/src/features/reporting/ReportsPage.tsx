@@ -249,7 +249,7 @@ export function ReportsPage({ role }: ReportsPageProps) {
             </div>
 
             {report.metrics.length > 0 ? (
-              <dl className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <dl className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {report.metrics.map((metric) => (
                   <div
                     key={metric.label}

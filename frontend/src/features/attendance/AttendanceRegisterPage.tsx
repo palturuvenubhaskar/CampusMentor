@@ -545,7 +545,7 @@ export function AttendanceRegisterPage({ mode }: { mode: 'mentor' | 'hod' | 'adm
             </div>
           </div>
 
-          <div className="min-w-[190px]">
+          <div className="w-full min-w-0 sm:w-auto sm:min-w-[190px]">
             <label htmlFor="reg-search" className="mb-1 block text-xs font-medium text-muted-foreground">
               Search student
             </label>
@@ -560,7 +560,7 @@ export function AttendanceRegisterPage({ mode }: { mode: 'mentor' | 'hod' | 'adm
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
           <span
             role="status"
             aria-live="polite"
@@ -593,6 +593,7 @@ export function AttendanceRegisterPage({ mode }: { mode: 'mentor' | 'hod' | 'adm
               <Button
                 type="button"
                 size="sm"
+                className="flex-1 sm:flex-none"
                 disabled={dirtyCount === 0 || saveState === 'saving'}
                 aria-busy={saveState === 'saving'}
                 onClick={() => void handleSave()}
@@ -645,15 +646,15 @@ export function AttendanceRegisterPage({ mode }: { mode: 'mentor' | 'hod' | 'adm
       </div>
 
       {canEdit && students.length > 0 ? (
-        <div className="no-print flex flex-wrap items-end justify-between gap-3 rounded-2xl border border-border bg-surface shadow-surface px-3.5 py-3">
-          <div className="flex flex-wrap items-end gap-2">
-            <div>
+        <div className="no-print grid gap-3 rounded-2xl border border-border bg-surface shadow-surface px-3.5 py-3 shadow-surface sm:flex sm:flex-wrap sm:items-end sm:justify-between">
+          <div className="grid gap-3 sm:flex sm:flex-wrap sm:items-end sm:gap-2">
+            <div className="min-w-0">
               <label htmlFor="bulk-day" className="mb-1 block text-xs font-medium text-muted-foreground">
                 Bulk day
               </label>
               <select
                 id="bulk-day"
-                className="h-8 rounded-md border border-input bg-surface px-2 text-xs tabular-nums"
+                className="h-10 w-full rounded-xl border border-input bg-surface px-2.5 text-sm tabular-nums sm:h-8 sm:w-auto sm:rounded-md sm:px-2 sm:text-xs"
                 value={clampedBulkDay}
                 onChange={(event) => setBulkDay(Number(event.target.value))}
                 disabled={bulkBusy}
@@ -665,13 +666,13 @@ export function AttendanceRegisterPage({ mode }: { mode: 'mentor' | 'hod' | 'adm
                 ))}
               </select>
             </div>
-            <div>
+            <div className="min-w-0">
               <label htmlFor="bulk-action" className="mb-1 block text-xs font-medium text-muted-foreground">
                 Bulk action
               </label>
               <select
                 id="bulk-action"
-                className="h-8 rounded-md border border-input bg-surface px-2 text-xs"
+                className="h-10 w-full rounded-xl border border-input bg-surface px-2.5 text-sm sm:h-8 sm:w-auto sm:rounded-md sm:px-2 sm:text-xs"
                 value={bulkAction}
                 onChange={(event) => setBulkAction(event.target.value as BulkDayActionType)}
                 disabled={bulkBusy}
@@ -682,13 +683,13 @@ export function AttendanceRegisterPage({ mode }: { mode: 'mentor' | 'hod' | 'adm
                 <option value="CLEAR_DAY">Clear day to Not Marked</option>
               </select>
             </div>
-            <div className="min-w-[180px]">
+            <div className="min-w-0 sm:min-w-[180px]">
               <label htmlFor="bulk-reason" className="mb-1 block text-xs font-medium text-muted-foreground">
                 Reason {bulkAction === 'CLEAR_DAY' ? '(required)' : '(optional)'}
               </label>
               <input
                 id="bulk-reason"
-                className="h-8 w-full rounded-md border border-input bg-surface px-2.5 text-xs"
+                className="h-10 w-full rounded-xl border border-input bg-surface px-2.5 text-sm placeholder:text-muted-foreground/60 sm:h-8 sm:rounded-md sm:px-2.5 sm:text-xs"
                 placeholder="Reason for audit log…"
                 value={bulkReason}
                 onChange={(event) => setBulkReason(event.target.value)}
@@ -812,7 +813,7 @@ export function AttendanceRegisterPage({ mode }: { mode: 'mentor' | 'hod' | 'adm
                               aria-pressed={status === code}
                               onClick={() => setCellValue(student, clampedMobileDay, code)}
                               className={cn(
-                                'h-8 w-8 rounded border text-xs font-semibold',
+                                'h-9 w-9 rounded-lg border text-xs font-semibold sm:h-8 sm:w-8 sm:rounded',
                                 status === code
                                   ? 'border-primary-dark bg-primary-soft text-navy'
                                   : 'border-border bg-surface text-foreground',
@@ -826,7 +827,7 @@ export function AttendanceRegisterPage({ mode }: { mode: 'mentor' | 'hod' | 'adm
                             aria-pressed={status === null}
                             onClick={() => setCellValue(student, clampedMobileDay, null)}
                             className={cn(
-                              'h-8 px-2 rounded border text-xs font-medium',
+                              'h-9 px-2.5 rounded-lg border text-xs font-medium sm:h-8 sm:rounded',
                               status === null
                                 ? 'border-primary-dark bg-secondary text-foreground'
                                 : 'border-border bg-surface text-muted-foreground',

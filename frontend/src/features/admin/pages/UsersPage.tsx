@@ -302,7 +302,7 @@ export function AdminUsersPage() {
       ) : null}
 
       {users.length > 0 ? (
-        <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-border bg-surface shadow-surface p-3.5">
+        <div className="filter-bar flex flex-wrap items-end gap-3 rounded-2xl border border-border bg-surface shadow-surface p-3.5">
           <div className="min-w-[200px] flex-1">
             <label htmlFor="users-search" className="mb-1 block text-xs font-medium text-muted-foreground">
               Search users
