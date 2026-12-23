@@ -1,25 +1,50 @@
 import { Navigate } from 'react-router-dom'
+import { AppLayout } from '@/app/layouts/AppLayout'
 import { useAuth } from '@/features/auth/auth-context'
 import { AdminOverviewPage } from '@/features/dashboard/AdminOverviewPage'
 import { HodHomePage } from '@/features/dashboard/HodHomePage'
 import { MentorHomePage } from '@/features/dashboard/MentorHomePage'
 import { StudentHomePage } from '@/features/dashboard/StudentHomePage'
+import { LandingPage } from '@/features/landing/LandingPage'
 
 export function HomePage() {
-  const { user } = useAuth()
-  if (!user) {
-    return <Navigate to="/login" replace />
+  const { user, isLoading } = useAuth()
+
+  if (isLoading) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-background px-4">
+        <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
+          Loading CampusMentor…
+        </p>
+      </main>
+    )
   }
+
+  if (!user) {
+    return <LandingPage />
+  }
+
+  if (user.mustChangePassword) {
+    return <Navigate to="/change-password" replace />
+  }
+
+  let dashboard = null
   switch (user.role) {
     case 'ADMIN':
-      return <AdminOverviewPage />
+      dashboard = <AdminOverviewPage />
+      break
     case 'HOD':
-      return <HodHomePage />
+      dashboard = <HodHomePage />
+      break
     case 'CLASS_MENTOR':
-      return <MentorHomePage />
+      dashboard = <MentorHomePage />
+      break
     case 'STUDENT':
-      return <StudentHomePage />
+      dashboard = <StudentHomePage />
+      break
     default:
-      return null
+      dashboard = null
   }
+
+  return <AppLayout>{dashboard}</AppLayout>
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState, type ElementType } from 'react'
+import { useEffect, useState, type ElementType, type ReactNode } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
   Award,
@@ -291,7 +291,7 @@ const ROLE_ICONS: Record<string, ElementType> = {
   STUDENT: UserRound,
 }
 
-export function AppLayout() {
+export function AppLayout({ children }: { children?: ReactNode }) {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
@@ -495,7 +495,7 @@ export function AppLayout() {
         </header>
         <main id="main-content" className="flex-1 px-4 py-5 pb-10 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
           <div className="mx-auto w-full max-w-[86rem] space-y-5 sm:space-y-6">
-            <Outlet />
+            {children ?? <Outlet />}
           </div>
         </main>
       </div>

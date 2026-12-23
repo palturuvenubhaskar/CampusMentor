@@ -44,6 +44,10 @@ import { StudentSummaryPage } from '@/features/reporting/StudentSummaryPage'
 
 export const router = createBrowserRouter([
   {
+    path: '/',
+    element: <HomePage />,
+  },
+  {
     path: '/login',
     element: <LoginPage />,
   },
@@ -63,13 +67,11 @@ export const router = createBrowserRouter([
     ],
   },
   {
-    path: '/',
     element: <RequireAuth />,
     children: [
       {
         element: <AppLayout />,
         children: [
-          { index: true, element: <HomePage /> },
           {
             path: 'admin',
             element: <RequireRole role="ADMIN" />,
