@@ -18,6 +18,7 @@ import {
   UserCheck,
   X,
 } from 'lucide-react'
+import { BrandMark } from '@/components/ui/brand-mark'
 import { WorkspacePreview } from '@/features/landing/WorkspacePreview'
 import { cn } from '@/lib/utils'
 
@@ -164,12 +165,7 @@ export function LandingPage() {
       <header className="pointer-events-none sticky top-0 z-50 lg:px-5 lg:pt-3">
         <div className="pointer-events-auto mx-auto flex h-14 max-w-[1160px] items-center justify-between border-b border-border/80 bg-surface/90 px-4 backdrop-blur-md lg:h-[60px] lg:rounded-full lg:border lg:pl-5 lg:pr-2 lg:shadow-[0_4px_18px_-10px_rgba(20,17,42,0.18)]">
           <Link to="/" className="flex items-center gap-2.5 focus-visible:rounded-lg">
-            <span
-              aria-hidden="true"
-              className="flex h-8 w-8 items-center justify-center rounded-xl bg-navy text-xs font-semibold tracking-wide text-white"
-            >
-              CM
-            </span>
+            <BrandMark size="sm" />
             <span translate="no" className="font-display text-base font-semibold tracking-tight text-foreground">
               CampusMentor
             </span>
@@ -577,12 +573,7 @@ export function LandingPage() {
         <div className="mx-auto grid max-w-[1160px] gap-8 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div className="max-w-xs space-y-3">
             <div className="flex items-center gap-2.5">
-              <span
-                aria-hidden="true"
-                className="flex h-8 w-8 items-center justify-center rounded-xl bg-navy text-xs font-semibold text-white"
-              >
-                CM
-              </span>
+              <BrandMark size="sm" />
               <span translate="no" className="font-display text-base font-semibold text-foreground">
                 CampusMentor
               </span>

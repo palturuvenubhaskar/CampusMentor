@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
+import { BrandMark } from '@/components/ui/brand-mark'
 
 export function AuthShell({ children }: { children: ReactNode }) {
   return (
@@ -20,12 +21,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
 
         <div className="relative flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2.5 focus-visible:rounded-lg">
-            <span
-              aria-hidden="true"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-xs font-semibold tracking-wide text-white"
-            >
-              CM
-            </span>
+            <BrandMark className="border border-white/15" />
             <span translate="no" className="font-display text-base font-semibold tracking-tight">
               CampusMentor
             </span>
@@ -59,12 +55,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
         <div className="relative w-full max-w-md space-y-6">
           <div className="flex items-center justify-between gap-3">
             <Link to="/" className="flex items-center gap-2.5 lg:hidden">
-              <div
-                aria-hidden="true"
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-navy text-xs font-semibold text-white"
-              >
-                CM
-              </div>
+              <BrandMark />
               <span translate="no" className="font-display text-base font-semibold tracking-tight text-foreground">
                 CampusMentor
               </span>

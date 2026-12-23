@@ -26,6 +26,7 @@ import {
   Users,
   X,
 } from 'lucide-react'
+import { BrandMark } from '@/components/ui/brand-mark'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/features/auth/auth-context'
 import { nameInitials, roleLabel } from '@/lib/format'
@@ -369,12 +370,7 @@ export function AppLayout({ children }: { children?: ReactNode }) {
       >
         <div className="flex h-16 items-center justify-between gap-2 border-b border-border px-4">
           <div className="flex min-w-0 items-center gap-2.5">
-            <div
-              aria-hidden="true"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-navy text-xs font-semibold tracking-wide text-white"
-            >
-              CM
-            </div>
+            <BrandMark />
             <div className="min-w-0">
               <p translate="no" className="font-display text-[15px] font-semibold leading-tight tracking-tight text-foreground">
                 CampusMentor
