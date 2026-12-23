@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { ConfirmButton } from '@/components/ui/confirm-button'
 import { Field } from '@/components/ui/form'
 import { inputClassName, selectClassName } from '@/components/ui/formStyles'
+import { HelpTip } from '@/components/ui/help-tip'
 import { Modal } from '@/components/ui/modal'
 import { Notice } from '@/components/ui/notice'
 import { PageHeader } from '@/components/ui/page-header'
@@ -273,8 +274,21 @@ export function AdminUsersPage() {
       <PageHeader
         title="Users and faculty"
         titleId="admin-users-title"
-        description="Create and manage HOD and faculty accounts. Permanently delete accounts with no linked history; deactivate accounts that must be retained."
-        actions={<Button onClick={openCreate}>New user</Button>}
+        description="Create and manage HOD and faculty accounts."
+        actions={
+          <>
+            <HelpTip title="Account deletion & retention" label="User deletion and deactivation rules">
+              <p>
+                Accounts with no linked assignments or audit history can be permanently deleted.
+              </p>
+              <p>
+                Accounts referenced by historical records cannot be deleted — deactivate them
+                instead to revoke access while retaining audit history.
+              </p>
+            </HelpTip>
+            <Button onClick={openCreate}>New user</Button>
+          </>
+        }
       />
 
       {banner ? (

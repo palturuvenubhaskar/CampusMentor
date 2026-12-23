@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { selectClassName } from '@/components/ui/formStyles'
+import { HelpTip } from '@/components/ui/help-tip'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/state'
 import { DataTable, TableBody, TableHead, Td, Th } from '@/components/ui/table'
 import {
@@ -80,7 +81,24 @@ export function AttendanceSummaryPanel({ viewerRole, studentId }: AttendanceSumm
     <div className="space-y-5">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
         <div className="col-span-2 rounded-2xl border border-border bg-surface p-3.5 shadow-surface sm:p-4 lg:col-span-1">
-          <p className="text-xs font-medium text-muted-foreground">Official attendance</p>
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-medium text-muted-foreground">Official attendance</p>
+            <HelpTip
+              title="Official attendance calculation"
+              label="How official attendance is calculated"
+            >
+              <p>
+                Official percentage = <strong className="text-foreground">Present / (Present + Absent)</strong>.
+              </p>
+              <p>
+                <strong className="text-foreground">Approved Leave (L)</strong>,{' '}
+                <strong className="text-foreground">Holiday (H)</strong>, and{' '}
+                <strong className="text-foreground">Not Marked (-)</strong> days are excluded from the
+                denominator and tracked separately.
+              </p>
+              <p>Policy threshold: {data.thresholdPercent}%.</p>
+            </HelpTip>
+          </div>
           <p
             className={cn(
               'mt-1 text-2xl font-semibold tabular-nums lg:text-xl',
@@ -90,28 +108,24 @@ export function AttendanceSummaryPanel({ viewerRole, studentId }: AttendanceSumm
             {overall.officialPercentage === null ? 'Not marked' : `${overall.officialPercentage.toFixed(1)}%`}
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            Threshold {data.thresholdPercent}% · P / (P + A)
+            Threshold {data.thresholdPercent}%
           </p>
         </div>
         <div className="rounded-2xl border border-border bg-surface p-3.5 shadow-surface sm:p-4">
           <p className="text-xs font-medium text-muted-foreground">Present (P)</p>
           <p className="mt-1 text-xl font-semibold tabular-nums text-success">{overall.presentCount}</p>
-          <p className="mt-0.5 text-xs text-muted-foreground">Counted in denominator</p>
         </div>
         <div className="rounded-2xl border border-border bg-surface p-3.5 shadow-surface sm:p-4">
           <p className="text-xs font-medium text-muted-foreground">Absent (A)</p>
           <p className="mt-1 text-xl font-semibold tabular-nums text-destructive">{overall.absentCount}</p>
-          <p className="mt-0.5 text-xs text-muted-foreground">Counted in denominator</p>
         </div>
         <div className="rounded-2xl border border-border bg-surface p-3.5 shadow-surface sm:p-4">
           <p className="text-xs font-medium text-muted-foreground">Approved Leave (L)</p>
           <p className="mt-1 text-xl font-semibold tabular-nums text-navy">{overall.approvedLeaveCount}</p>
-          <p className="mt-0.5 text-xs text-muted-foreground">Shown separately, excluded</p>
         </div>
         <div className="rounded-2xl border border-border bg-surface p-3.5 shadow-surface sm:p-4">
           <p className="text-xs font-medium text-muted-foreground">Holiday (H)</p>
           <p className="mt-1 text-xl font-semibold tabular-nums text-warning">{overall.holidayCount}</p>
-          <p className="mt-0.5 text-xs text-muted-foreground">Excluded from denominator</p>
         </div>
       </div>
 

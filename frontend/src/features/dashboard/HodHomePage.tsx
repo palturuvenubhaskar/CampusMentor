@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { Building2, GraduationCap, TriangleAlert, Users } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { HelpTip } from '@/components/ui/help-tip'
 import { PageHeader } from '@/components/ui/page-header'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/state'
 import { StatCard } from '@/components/ui/stat-card'
@@ -55,6 +56,12 @@ export function HodHomePage() {
         description={`Department ${overview.departmentCode} · HOD: ${overview.hodFullName} (${overview.hodUsername})`}
         actions={
           <div className="flex flex-wrap items-center gap-2">
+            <HelpTip title="Department oversight scope" label="About department oversight data">
+              <p>
+                Account details and class counts reflect live records. Contact the administrator to
+                change department or class mentor assignments.
+              </p>
+            </HelpTip>
             <Button size="sm" asChild>
               <Link to="/hod/students">View department students</Link>
             </Button>
@@ -184,11 +191,6 @@ export function HodHomePage() {
           </DataTable>
         )}
       </div>
-
-      <p className="text-xs text-muted-foreground">
-        Account details reflect live records. Contact the administrator to change department or
-        class assignments.
-      </p>
     </section>
   )
 }

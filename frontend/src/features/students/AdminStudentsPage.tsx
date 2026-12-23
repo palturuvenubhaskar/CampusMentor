@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { ConfirmButton } from '@/components/ui/confirm-button'
 import { inputClassName, selectClassName } from '@/components/ui/formStyles'
+import { HelpTip } from '@/components/ui/help-tip'
 import { Notice } from '@/components/ui/notice'
 import { PageHeader } from '@/components/ui/page-header'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/state'
@@ -180,9 +181,19 @@ export function AdminStudentsPage() {
       <PageHeader
         title="Students"
         titleId="admin-students-title"
-        description="Manage student records and accounts. Permanent deletion is allowed only when no linked records or audit history exist; students with history can be deactivated."
+        description="Manage student records, accounts, and class enrollments."
         actions={
           <>
+            <HelpTip title="Student lifecycle & deletion policy" label="Student deletion and deactivation rules">
+              <p>
+                Permanent deletion is allowed only when no enrollment, attendance, academic, leave,
+                mentoring, development, or audit history references the student.
+              </p>
+              <p>
+                Students with linked records can be deactivated to block sign-in while preserving
+                longitudinal history.
+              </p>
+            </HelpTip>
             <Button variant="outline" asChild>
               <Link to="/admin/students/import">Import from Excel</Link>
             </Button>

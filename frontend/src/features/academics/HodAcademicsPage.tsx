@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/form'
 import { textareaClassName } from '@/components/ui/formStyles'
+import { HelpTip } from '@/components/ui/help-tip'
 import { Modal } from '@/components/ui/modal'
 import { Notice } from '@/components/ui/notice'
 import { PageHeader } from '@/components/ui/page-header'
@@ -66,7 +67,19 @@ export function HodAcademicsPage() {
       <PageHeader
         title="Department academics"
         titleId="hod-academics-title"
-        description={`${data.departmentName} · Review class offerings and verify or return mentor-entered marks without direct value edits (D-04).`}
+        description={`${data.departmentName} · Review class offerings and verify or return submitted marks.`}
+        actions={
+          <HelpTip title="HOD verification rules" label="How HOD mark verification works">
+            <p>
+              HOD review is read-only — values cannot be edited directly during verification.
+            </p>
+            <p>
+              <strong className="text-foreground">Verify &amp; publish</strong> makes marks official
+              and visible to students. <strong className="text-foreground">Return for correction</strong>{' '}
+              unlocks the sheet for the Class Mentor with your remarks. Both actions are audited.
+            </p>
+          </HelpTip>
+        }
       />
 
       {banner ? (

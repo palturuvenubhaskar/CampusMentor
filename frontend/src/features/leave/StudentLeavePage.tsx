@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { ConfirmButton } from '@/components/ui/confirm-button'
 import { Field } from '@/components/ui/form'
 import { formGridClassName, inputClassName, textareaClassName } from '@/components/ui/formStyles'
+import { HelpTip } from '@/components/ui/help-tip'
 import { Notice } from '@/components/ui/notice'
 import { PageHeader } from '@/components/ui/page-header'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/state'
@@ -151,9 +152,19 @@ export function StudentLeavePage() {
         titleId="student-leave-title"
         description="Submit leave requests for your active class and track your Class Mentor's decision."
         actions={
-          <Button type="button" onClick={() => setFormOpen((open) => !open)}>
-            {formOpen ? 'Close form' : 'New leave request'}
-          </Button>
+          <>
+            <HelpTip title="How leave affects attendance" label="How leave requests work">
+              <p>
+                Pending or rejected requests do not change attendance. Approved leave appears as{' '}
+                <strong className="text-foreground">L</strong> and is excluded from the official
+                attendance percentage denominator.
+              </p>
+              <p>You can withdraw a request while its status is still Pending.</p>
+            </HelpTip>
+            <Button type="button" onClick={() => setFormOpen((open) => !open)}>
+              {formOpen ? 'Close form' : 'New leave request'}
+            </Button>
+          </>
         }
       />
 

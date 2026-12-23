@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { BookOpen, ClipboardList, MessageSquare, UserRound } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Notice } from '@/components/ui/notice'
+import { HelpTip } from '@/components/ui/help-tip'
 import { PageHeader } from '@/components/ui/page-header'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/state'
 import { StatCard } from '@/components/ui/stat-card'
@@ -53,8 +53,22 @@ export function StudentHomePage() {
       <PageHeader
         title="My profile"
         titleId="student-account-title"
-        description="Your official student record. Details are read-only and managed by the college office."
-        actions={<StatusBadge active={profile.active} />}
+        description="Your official student record."
+        actions={
+          <>
+            <StatusBadge active={profile.active} />
+            <HelpTip title="Read-only record" label="About your read-only student record">
+              <p>
+                Student profile details are managed by the college office. Contact your
+                administrator if any official record needs correction.
+              </p>
+              <p>
+                Attendance, leave requests, verified academics, shared mentoring plans, published
+                development records, and summary reports are available in your workspace.
+              </p>
+            </HelpTip>
+          </>
+        }
       />
 
       <div className="rounded-2xl border border-border bg-surface p-4 shadow-surface sm:p-5">
@@ -199,13 +213,6 @@ export function StudentHomePage() {
           </p>
         )}
       </div>
-
-      <Notice tone="info" title="Read-only record">
-        Student profile details are managed by the college office. Contact your administrator if any
-        official record needs correction. Attendance, leave requests, verified academics, shared
-        mentoring plans, published development records, and printable/exportable academic summaries
-        are available in your workspace.
-      </Notice>
     </section>
   )
 }

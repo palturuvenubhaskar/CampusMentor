@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { CalendarCheck, ClipboardList, TrendingDown, Users } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Notice } from '@/components/ui/notice'
+import { HelpTip } from '@/components/ui/help-tip'
 import { PageHeader } from '@/components/ui/page-header'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/state'
 import { StatCard } from '@/components/ui/stat-card'
@@ -78,6 +78,21 @@ export function MentorHomePage() {
         actions={
           <>
             <StatusBadge active={classSection.active} />
+            <HelpTip
+              title="Official attendance calculation"
+              label="How official attendance and codes work"
+            >
+              <p>
+                Official percentage = <strong className="text-foreground">P / (P + A)</strong>{' '}
+                (threshold {dashboard.thresholdPercent}%).
+              </p>
+              <p>
+                <strong className="text-foreground">Approved Leave (L)</strong>,{' '}
+                <strong className="text-foreground">Holiday (H)</strong>, and{' '}
+                <strong className="text-foreground">Not Marked (-)</strong> are excluded from the
+                denominator and tracked separately.
+              </p>
+            </HelpTip>
             <Button size="sm" asChild>
               <Link to="/mentor/attendance">Open Attendance Register</Link>
             </Button>
@@ -234,11 +249,6 @@ export function MentorHomePage() {
               </Button>
             </div>
           </div>
-
-          <Notice tone="info" title="Official attendance calculation">
-            Approved Leave (L), Holiday (H), and Not Marked days are excluded from the denominator
-            P / (P + A), with leave counts tracked separately.
-          </Notice>
         </div>
       </div>
     </section>

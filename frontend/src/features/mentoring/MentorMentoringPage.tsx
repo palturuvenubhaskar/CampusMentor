@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { inputClassName, selectClassName } from '@/components/ui/formStyles'
+import { HelpTip } from '@/components/ui/help-tip'
 import { PageHeader } from '@/components/ui/page-header'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/state'
 import { DataTable, TableBody, TableHead, Td, Th } from '@/components/ui/table'
@@ -93,11 +94,26 @@ export function MentorMentoringPage() {
       <PageHeader
         title="Mentoring &amp; follow-ups"
         titleId="mentor-mentoring-title"
-        description="Track mentoring sessions, private observations, shared action plans, and scheduled follow-ups. Open a student profile to record a new session."
+        description="Track mentoring sessions, action plans, and scheduled follow-ups."
         actions={
-          <Button variant="outline" size="sm" asChild>
-            <Link to="/mentor/students">Open student directory</Link>
-          </Button>
+          <>
+            <HelpTip
+              title="Mentoring records & visibility"
+              label="How mentoring sessions and private notes work"
+            >
+              <p>
+                Open any student profile to record a new mentoring session.
+              </p>
+              <p>
+                <strong className="text-foreground">Private internal notes</strong> stay restricted
+                to staff and are excluded from student views. Only shared action plans and follow-up
+                dates are visible to the student.
+              </p>
+            </HelpTip>
+            <Button variant="outline" size="sm" asChild>
+              <Link to="/mentor/students">Open student directory</Link>
+            </Button>
+          </>
         }
       />
 

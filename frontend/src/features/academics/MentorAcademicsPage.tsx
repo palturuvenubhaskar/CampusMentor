@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { ConfirmButton } from '@/components/ui/confirm-button'
 import { Field } from '@/components/ui/form'
 import { formGridClassName, inputClassName, selectClassName } from '@/components/ui/formStyles'
+import { HelpTip } from '@/components/ui/help-tip'
 import { Modal } from '@/components/ui/modal'
 import { Notice } from '@/components/ui/notice'
 import { PageHeader } from '@/components/ui/page-header'
@@ -92,15 +93,37 @@ export function MentorAcademicsPage() {
       <PageHeader
         title="Academics and marks"
         titleId="mentor-academics-title"
-        description={`${data.classSectionName} · Manage class subject offerings (D-08), enter or import exam marks (D-09), and submit for HOD verification (D-04).`}
+        description={`${data.classSectionName} · Manage class subject offerings, assessments, and exam marks.`}
         actions={
-          <Button
-            type="button"
-            disabled={addableSubjects.length === 0}
-            onClick={() => setOfferingModalOpen(true)}
-          >
-            Add subject offering
-          </Button>
+          <>
+            <HelpTip title="Marks workflow & statuses" label="How academics and verification work">
+              <p>
+                Add semester offerings from the master catalogue, create assessments, and enter or
+                import marks before submitting to the HOD.
+              </p>
+              <ul className="space-y-1 border-t border-border pt-2">
+                <li>
+                  <strong className="text-foreground">Draft</strong> — editable by Class Mentor
+                </li>
+                <li>
+                  <strong className="text-foreground">Submitted to HOD</strong> — locked during review
+                </li>
+                <li>
+                  <strong className="text-foreground">Verified (Published)</strong> — visible to students
+                </li>
+                <li>
+                  <strong className="text-foreground">Returned by HOD</strong> — unlocked for correction
+                </li>
+              </ul>
+            </HelpTip>
+            <Button
+              type="button"
+              disabled={addableSubjects.length === 0}
+              onClick={() => setOfferingModalOpen(true)}
+            >
+              Add subject offering
+            </Button>
+          </>
         }
       />
 
@@ -760,10 +783,17 @@ function ExamMarksEditorModal({
 
           {importOpen && sheet.canEdit ? (
             <div className="space-y-3 rounded-2xl border border-border bg-surface shadow-surface p-4">
-              <h3 className="text-sm font-semibold text-foreground">Excel marks import (FR-014)</h3>
-              <p className="text-xs text-muted-foreground">
-                Upload an .xlsx file matching the roster template (plain values only, no formulas, max 5 MB).
-              </p>
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-sm font-semibold text-foreground">Excel marks import</h3>
+                <HelpTip title="Excel marks import rules" label="Excel marks import requirements">
+                  <p>
+                    Download the roster template first, fill plain numeric marks (or absent flag)
+                    without Excel formulas, and upload an <strong className="text-foreground">.xlsx</strong>{' '}
+                    file up to <strong className="text-foreground">5 MB</strong>.
+                  </p>
+                  <p>All rows are validated in preview before anything is saved.</p>
+                </HelpTip>
+              </div>
               <div className="flex flex-wrap items-center gap-2">
                 <input
                   ref={fileRef}

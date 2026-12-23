@@ -4,6 +4,7 @@ import { Eye, EyeOff, KeyRound, UserRound } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/form'
 import { inputClassName } from '@/components/ui/formStyles'
+import { HelpTip } from '@/components/ui/help-tip'
 import { Notice } from '@/components/ui/notice'
 import { useAuth } from '@/features/auth/auth-context'
 import { AuthShell } from '@/features/auth/AuthShell'
@@ -65,9 +66,38 @@ export function LoginPage() {
   return (
     <AuthShell>
       <div className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-[0.1em] text-primary-dark">
-          Sign in
-        </p>
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.1em] text-primary-dark">
+            Sign in
+          </p>
+          <HelpTip
+            title="Sign-in & recovery help"
+            label="Sign-in, password reset, and first-time setup help"
+          >
+            <p>
+              Need to reset your password?{' '}
+              <Link
+                to="/forgot-password"
+                className="font-semibold text-primary-dark underline-offset-4 hover:underline"
+              >
+                Request an email reset link
+              </Link>{' '}
+              or{' '}
+              <Link
+                to="/reset-password"
+                className="font-semibold text-primary-dark underline-offset-4 hover:underline"
+              >
+                enter a reset code
+              </Link>
+              . If your account has no registered email, ask your administrator for a temporary
+              password.
+            </p>
+            <p>
+              Setting up CampusMentor for the first time? The server operator must create the
+              initial administrator account before anyone can sign in.
+            </p>
+          </HelpTip>
+        </div>
         <h1
           id="login-title"
           className="font-display text-3xl font-semibold tracking-[-0.03em] text-foreground"
@@ -160,31 +190,6 @@ export function LoginPage() {
             {busy ? 'Signing in…' : 'Sign in'}
           </Button>
         </form>
-
-        <div className="mt-5 space-y-2 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">
-          <p>
-            Need to reset your password?{' '}
-            <Link
-              to="/forgot-password"
-              className="font-semibold text-primary-dark underline-offset-4 hover:underline"
-            >
-              Request an email reset link
-            </Link>{' '}
-            or{' '}
-            <Link
-              to="/reset-password"
-              className="font-semibold text-primary-dark underline-offset-4 hover:underline"
-            >
-              enter a reset code
-            </Link>
-            . If your account has no registered email, ask your administrator for a temporary
-            password.
-          </p>
-          <p>
-            Setting up CampusMentor for the first time? The server operator must create the initial
-            administrator account before anyone can sign in.
-          </p>
-        </div>
       </section>
     </AuthShell>
   )

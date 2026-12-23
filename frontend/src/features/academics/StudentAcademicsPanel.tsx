@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { Notice } from '@/components/ui/notice'
+import { HelpTip } from '@/components/ui/help-tip'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/state'
 import { DataTable, TableBody, TableHead, Td, Th } from '@/components/ui/table'
 import {
@@ -46,7 +46,28 @@ export function StudentAcademicsPanel({
     <div className="space-y-5">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <div className="rounded-2xl border border-border bg-surface shadow-surface p-4">
-          <p className="text-xs font-medium text-muted-foreground">Cumulative GPA (CGPA)</p>
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-medium text-muted-foreground">Cumulative GPA (CGPA)</p>
+            <HelpTip
+              title={viewerRole === 'STUDENT' ? 'Verified marks & GPA policy' : 'GPA & grading calculation'}
+              label="How GPA and verified marks work"
+            >
+              <p>
+                Calculated using the configured{' '}
+                <strong className="text-foreground">
+                  {data.creditWeightedPolicy ? 'credit-weighted' : 'equal-weight'}
+                </strong>{' '}
+                policy across evaluated subject offerings.
+              </p>
+              {viewerRole === 'STUDENT' ? (
+                <p>
+                  Only HOD-verified examination marks and official semester calculations are
+                  displayed here. Draft or unverified marks stay hidden until verification
+                  completes.
+                </p>
+              ) : null}
+            </HelpTip>
+          </div>
           <p className="mt-1 text-xl font-semibold tabular-nums text-navy">
             {data.cgpa === null ? 'Pending' : data.cgpa.toFixed(2)}
           </p>
@@ -82,13 +103,6 @@ export function StudentAcademicsPanel({
           <p className="mt-0.5 text-xs text-muted-foreground">Preserved enrollment history</p>
         </div>
       </div>
-
-      {viewerRole === 'STUDENT' ? (
-        <Notice tone="info" title="Verified marks policy">
-          Only HOD-verified examination marks and official semester calculations are displayed here.
-          Draft or unverified marks remain hidden until verification completes.
-        </Notice>
-      ) : null}
 
       {data.semesters.length === 0 ? (
         <EmptyState

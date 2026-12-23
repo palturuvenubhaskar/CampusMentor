@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import { FileDown, FileSpreadsheet, Printer } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
+import { HelpTip } from '@/components/ui/help-tip'
 import { Notice } from '@/components/ui/notice'
 import { PageHeader } from '@/components/ui/page-header'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/state'
@@ -94,9 +95,18 @@ export function StudentSummaryPage({ viewerRole }: StudentSummaryPageProps) {
       <PageHeader
         title={`${summary.fullName} — Summary report`}
         titleId="student-summary-title"
-        description={`Admission ${summary.admissionNumber} · ${dash(summary.activeClassName)} · Generated ${formatDateTime(summary.generatedAt)}. Private personal contacts and internal mentoring notes are omitted.`}
+        description={`Admission ${summary.admissionNumber} · ${dash(summary.activeClassName)} · Generated ${formatDateTime(summary.generatedAt)}`}
         actions={
           <div className="flex flex-wrap items-center gap-2 print:hidden">
+            <HelpTip title="Summary report contents & privacy" label="What is included in this summary report">
+              <p>
+                Includes longitudinal enrollment history, official attendance, verified semester
+                results, shared mentoring action plans, and published development records.
+              </p>
+              <p>
+                Private personal contacts and internal mentoring notes are omitted by default.
+              </p>
+            </HelpTip>
             <Button variant="outline" size="sm" asChild>
               <Link to={backTo}>Back</Link>
             </Button>

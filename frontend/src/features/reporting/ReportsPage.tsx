@@ -4,6 +4,7 @@ import { FileDown, FileSpreadsheet, Printer } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/form'
 import { selectClassName } from '@/components/ui/formStyles'
+import { HelpTip } from '@/components/ui/help-tip'
 import { Notice } from '@/components/ui/notice'
 import { PageHeader } from '@/components/ui/page-header'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/state'
@@ -118,9 +119,18 @@ export function ReportsPage({ role }: ReportsPageProps) {
       <PageHeader
         title="Reports & exports"
         titleId="reports-page-title"
-        description="Scoped cohort reports across attendance, academic outcomes, backlogs, mentoring coverage, and student development. Sensitive personal contacts and private mentoring notes are omitted from exports by default."
+        description="Scoped cohort reports across attendance, academic outcomes, backlogs, mentoring coverage, and student development."
         actions={
           <div className="flex flex-wrap items-center gap-2 print:hidden">
+            <HelpTip title="Report scope & export privacy" label="Report scope and export privacy rules">
+              <p>
+                Reports only include records within your authorized role scope.
+              </p>
+              <p>
+                Sensitive personal contacts and private internal mentoring notes are omitted from
+                exports by default.
+              </p>
+            </HelpTip>
             <Button
               type="button"
               variant="outline"
@@ -243,9 +253,20 @@ export function ReportsPage({ role }: ReportsPageProps) {
                 <h2 className="font-display text-lg font-semibold tracking-tight text-foreground">{report.title}</h2>
                 <p className="text-xs text-muted-foreground">Scope: {report.scopeLabel}</p>
               </div>
-              <p className="text-xs text-muted-foreground">
-                Generated {formatDateTime(report.generatedAt)}
-              </p>
+              <div className="flex items-center gap-2">
+                <p className="text-xs text-muted-foreground">
+                  Generated {formatDateTime(report.generatedAt)}
+                </p>
+                {report.policyNotes.length > 0 ? (
+                  <HelpTip title="Report policy notes" label="Policy notes for this report">
+                    <ul className="list-disc space-y-1 pl-4">
+                      {report.policyNotes.map((note) => (
+                        <li key={note}>{note}</li>
+                      ))}
+                    </ul>
+                  </HelpTip>
+                ) : null}
+              </div>
             </div>
 
             {report.metrics.length > 0 ? (
@@ -265,7 +286,7 @@ export function ReportsPage({ role }: ReportsPageProps) {
             ) : null}
 
             {report.policyNotes.length > 0 ? (
-              <ul className="mt-3 space-y-1 border-t border-border pt-3 text-xs text-muted-foreground">
+              <ul className="hidden print:block mt-3 space-y-1 border-t border-border pt-3 text-xs text-muted-foreground">
                 {report.policyNotes.map((note) => (
                   <li key={note}>{note}</li>
                 ))}

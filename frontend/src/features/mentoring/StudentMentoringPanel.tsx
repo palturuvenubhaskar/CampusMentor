@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/form'
 import { formGridClassName, inputClassName, selectClassName, textareaClassName } from '@/components/ui/formStyles'
+import { HelpTip } from '@/components/ui/help-tip'
 import { Notice } from '@/components/ui/notice'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/state'
 import {
@@ -143,9 +144,22 @@ export function StudentMentoringPanel({
       ) : null}
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs text-muted-foreground">
-          Internal mentoring observations are never shown to students; only shared action plans appear in student self-service.
-        </p>
+        <div className="flex items-center gap-2">
+          <h3 className="text-sm font-semibold text-foreground">Mentoring sessions</h3>
+          <HelpTip
+            title="Mentoring privacy & visibility"
+            label="How mentoring visibility and private notes work"
+          >
+            <p>
+              Private internal observations are stored separately and{' '}
+              <strong className="text-foreground">never shown to students</strong>.
+            </p>
+            <p>
+              Only the student-facing action plan and follow-up date appear in student self-service
+              when sharing is enabled.
+            </p>
+          </HelpTip>
+        </div>
         {canWrite ? (
           <Button type="button" size="sm" onClick={() => setFormOpen((open) => !open)}>
             {formOpen ? 'Close form' : 'Record mentoring session'}

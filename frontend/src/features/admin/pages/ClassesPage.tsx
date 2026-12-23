@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { ConfirmButton } from '@/components/ui/confirm-button'
 import { Field } from '@/components/ui/form'
 import { inputClassName, selectClassName } from '@/components/ui/formStyles'
+import { HelpTip } from '@/components/ui/help-tip'
 import { Modal } from '@/components/ui/modal'
 import { Notice } from '@/components/ui/notice'
 import { PageHeader } from '@/components/ui/page-header'
@@ -254,8 +255,21 @@ export function AdminClassesPage() {
       <PageHeader
         title="Classes and mentors"
         titleId="admin-classes-title"
-        description="Create classes and assign Class Mentors (one active class per mentor)."
-        actions={<Button onClick={openCreate}>New class</Button>}
+        description="Create classes and assign Class Mentors."
+        actions={
+          <>
+            <HelpTip title="Class Mentor assignment rules" label="Class Mentor assignment rules">
+              <p>
+                A Class Mentor can manage <strong className="text-foreground">exactly one active class at a time</strong>.
+              </p>
+              <p>
+                Reassigning or unassigning a mentor updates access immediately and writes an audit
+                log entry.
+              </p>
+            </HelpTip>
+            <Button onClick={openCreate}>New class</Button>
+          </>
+        }
       />
 
       {banner ? (

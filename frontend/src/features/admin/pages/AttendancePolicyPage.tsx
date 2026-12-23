@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { ConfirmButton } from '@/components/ui/confirm-button'
 import { Field } from '@/components/ui/form'
 import { inputClassName, selectClassName } from '@/components/ui/formStyles'
+import { HelpTip } from '@/components/ui/help-tip'
 import { Notice } from '@/components/ui/notice'
 import { PageHeader } from '@/components/ui/page-header'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/state'
@@ -158,7 +159,19 @@ export function AttendancePolicyPage() {
       <PageHeader
         title="Attendance policy"
         titleId="attendance-policy-title"
-        description="Configure the minimum official attendance threshold (default 75%). Approved Leave, Holiday, and Not Marked days remain excluded from official percentage."
+        description="Configure the minimum official attendance threshold for the institution and individual semesters."
+        actions={
+          <HelpTip title="Attendance policy rules" label="How attendance thresholds and overrides work">
+            <p>
+              Official percentage = <strong className="text-foreground">Present / (Present + Absent)</strong>.
+              Approved Leave (L), Holiday (H), and Not Marked (-) are excluded from the denominator.
+            </p>
+            <p>
+              Semesters without an override automatically inherit the institution default (default
+              75%).
+            </p>
+          </HelpTip>
+        }
       />
 
       {banner ? (

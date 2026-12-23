@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Download, Printer } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ConfirmButton } from '@/components/ui/confirm-button'
 import { inputClassName, selectClassName } from '@/components/ui/formStyles'
+import { HelpTip } from '@/components/ui/help-tip'
 import { Modal } from '@/components/ui/modal'
 import { Notice } from '@/components/ui/notice'
 import { PageHeader } from '@/components/ui/page-header'
@@ -561,6 +562,41 @@ export function AttendanceRegisterPage({ mode }: { mode: 'mentor' | 'hod' | 'adm
         </div>
 
         <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+          <HelpTip
+            title="Attendance legend & shortcuts"
+            label="Attendance legend, formula, and keyboard shortcuts"
+          >
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-1.5">
+              <li>
+                <strong className="text-success">P</strong> — Present
+              </li>
+              <li>
+                <strong className="text-destructive">A</strong> — Absent
+              </li>
+              <li>
+                <strong className="text-navy">L</strong> — Approved Leave
+              </li>
+              <li>
+                <strong className="text-warning">H</strong> — Holiday
+              </li>
+              <li className="col-span-2">
+                <strong className="text-foreground">-</strong> — Not Marked
+              </li>
+            </ul>
+            <p className="border-t border-border pt-2">
+              Official % = <strong className="text-foreground">P / (P + A)</strong> (threshold{' '}
+              {register.thresholdPercent}%). <strong className="text-foreground">L</strong>,{' '}
+              <strong className="text-foreground">H</strong>, and{' '}
+              <strong className="text-foreground">-</strong> are excluded from the denominator.
+            </p>
+            {canEdit ? (
+              <p className="border-t border-border pt-2">
+                Keys: <strong className="text-foreground">Arrows</strong> move ·{' '}
+                <strong className="text-foreground">P / A / H / -</strong> mark ·{' '}
+                <strong className="text-foreground">Ctrl+S</strong> save
+              </p>
+            ) : null}
+          </HelpTip>
           <span
             role="status"
             aria-live="polite"
@@ -619,30 +655,23 @@ export function AttendanceRegisterPage({ mode }: { mode: 'mentor' | 'hod' | 'adm
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border bg-surface shadow-surface px-3.5 py-2 text-xs text-muted-foreground">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="font-semibold text-foreground">Legend:</span>
-          <span>
-            <strong className="text-success">P</strong> Present
-          </span>
-          <span>
-            <strong className="text-destructive">A</strong> Absent
-          </span>
-          <span>
-            <strong className="text-navy">L</strong> Approved Leave (excluded from %)
-          </span>
-          <span>
-            <strong className="text-warning">H</strong> Holiday (excluded)
-          </span>
-          <span>
-            <strong className="text-foreground">-</strong> Not Marked (excluded)
-          </span>
-        </div>
-        {canEdit ? (
-          <span className="no-print">
-            Keys: Arrows move · P / A / H / - mark · Ctrl+S save · Official % = P / (P + A)
-          </span>
-        ) : null}
+      <div className="hidden print:flex flex-wrap items-center gap-3 rounded-lg border border-border px-3 py-1.5 text-xs text-muted-foreground">
+        <span className="font-semibold text-foreground">Legend:</span>
+        <span>
+          <strong className="text-success">P</strong> Present
+        </span>
+        <span>
+          <strong className="text-destructive">A</strong> Absent
+        </span>
+        <span>
+          <strong className="text-navy">L</strong> Approved Leave (excluded)
+        </span>
+        <span>
+          <strong className="text-warning">H</strong> Holiday (excluded)
+        </span>
+        <span>
+          <strong className="text-foreground">-</strong> Not Marked (excluded)
+        </span>
       </div>
 
       {canEdit && students.length > 0 ? (

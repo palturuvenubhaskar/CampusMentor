@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/form'
 import { inputClassName, selectClassName } from '@/components/ui/formStyles'
+import { HelpTip } from '@/components/ui/help-tip'
 import { Notice } from '@/components/ui/notice'
 import { PageHeader } from '@/components/ui/page-header'
 import { ErrorState, LoadingState } from '@/components/ui/state'
@@ -168,7 +169,29 @@ export function GradingPolicyPage() {
       <PageHeader
         title="Grading policy"
         titleId="grading-policy-title"
-        description="Configure grade letters, grade points, pass thresholds, credit weighting, and rounding rules (D-14)."
+        description="Configure grade letters, grade points, pass thresholds, credit weighting, and rounding rules."
+        actions={
+          <HelpTip title="Grading calculation rules" label="How grading policy rules work">
+            <ul className="space-y-1.5">
+              <li>
+                <strong className="text-foreground">Pass minimum (%)</strong> — Any subject below
+                this percentage fails and creates an open backlog.
+              </li>
+              <li>
+                <strong className="text-foreground">Weighting</strong> — Credit-weighted multiplies
+                grade points by subject credits; equal weight averages subjects equally.
+              </li>
+              <li>
+                <strong className="text-foreground">Rounding</strong> — Controls decimal places and
+                mode (Half Up, Half Even, Down, Up) for SGPA/CGPA.
+              </li>
+              <li>
+                <strong className="text-foreground">Grade bands</strong> — Must cover non-overlapping
+                percentage intervals with at least one passing and one failing band.
+              </li>
+            </ul>
+          </HelpTip>
+        }
       />
 
       {banner ? (

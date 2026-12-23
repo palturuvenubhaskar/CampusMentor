@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { ConfirmButton } from '@/components/ui/confirm-button'
 import { Field } from '@/components/ui/form'
 import { formGridClassName, inputClassName, selectClassName, textareaClassName } from '@/components/ui/formStyles'
+import { HelpTip } from '@/components/ui/help-tip'
 import { Modal } from '@/components/ui/modal'
 import { Notice } from '@/components/ui/notice'
 import { PageHeader } from '@/components/ui/page-header'
@@ -130,11 +131,25 @@ export function MentorLeavePage() {
       <PageHeader
         title="Leave requests"
         titleId="mentor-leave-title"
-        description="Review leave requests for your assigned class, resolve attendance conflicts (D-07), and audit adjustments."
+        description="Review leave requests for your assigned class and resolve attendance conflicts."
         actions={
-          <Button variant="outline" size="sm" asChild>
-            <Link to="/mentor/attendance">Open Attendance Register</Link>
-          </Button>
+          <>
+            <HelpTip title="Leave & conflict rules" label="How leave approval and conflicts work">
+              <p>
+                Pending or rejected requests never alter attendance. Approving leave marks
+                unmarked dates as <strong className="text-foreground">L (Approved Leave)</strong>,
+                which is excluded from official %.
+              </p>
+              <p>
+                If attendance already exists on approved dates, existing marks are preserved and
+                flagged so you can choose per date to replace with <strong className="text-foreground">L</strong>{' '}
+                or keep the existing entry with an audited reason.
+              </p>
+            </HelpTip>
+            <Button variant="outline" size="sm" asChild>
+              <Link to="/mentor/attendance">Open Attendance Register</Link>
+            </Button>
+          </>
         }
       />
 

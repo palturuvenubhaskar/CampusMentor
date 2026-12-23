@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { ConfirmButton } from '@/components/ui/confirm-button'
 import { Field } from '@/components/ui/form'
 import { selectClassName } from '@/components/ui/formStyles'
+import { HelpTip } from '@/components/ui/help-tip'
 import { Notice } from '@/components/ui/notice'
 import { PageHeader } from '@/components/ui/page-header'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/state'
@@ -196,15 +197,27 @@ export function AdminStudentImportPage() {
       >
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 id="import-step1-title" className="font-display text-lg font-semibold tracking-tight text-foreground">
-              Step 1 · Download template and upload roster
-            </h2>
+            <div className="flex items-center gap-2">
+              <h2 id="import-step1-title" className="font-display text-lg font-semibold tracking-tight text-foreground">
+                Step 1 · Download template and upload roster
+              </h2>
+              <HelpTip title="Excel import rules & columns" label="Required columns and Excel import rules">
+                <p>
+                  Required columns: <code className="font-mono">admission_number</code>,{' '}
+                  <code className="font-mono">roll_number</code>,{' '}
+                  <code className="font-mono">full_name</code>, and{' '}
+                  <code className="font-mono">username</code>. Optional personal and guardian
+                  columns are documented in the template.
+                </p>
+                <p>
+                  Accepted: <strong className="text-foreground">.xlsx</strong> up to{' '}
+                  <strong className="text-foreground">5 MB</strong> (max 1,000 rows, plain values
+                  with no Excel formulas). All rows must pass validation before commit.
+                </p>
+              </HelpTip>
+            </div>
             <p className="mt-0.5 text-sm text-muted-foreground">
-              Required columns: <code className="font-mono text-xs">admission_number</code>,{' '}
-              <code className="font-mono text-xs">roll_number</code>,{' '}
-              <code className="font-mono text-xs">full_name</code>, and{' '}
-              <code className="font-mono text-xs">username</code>. Optional personal and guardian
-              columns are documented in the template.
+              Download the template, select a target class, and upload your .xlsx roster.
             </p>
           </div>
           <Button
