@@ -78,7 +78,11 @@ public class ActiveUserFilter extends OncePerRequestFilter {
         String uri = request.getRequestURI();
         String method = request.getMethod();
         return ("GET".equals(method) && ("/api/health".equals(uri) || "/api/auth/csrf".equals(uri)))
-                || ("POST".equals(method) && ("/api/auth/login".equals(uri) || "/api/auth/logout".equals(uri)));
+                || ("POST".equals(method) && (
+                        "/api/auth/login".equals(uri)
+                                || "/api/auth/logout".equals(uri)
+                                || "/api/auth/forgot-password".equals(uri)
+                                || "/api/auth/reset-password".equals(uri)));
     }
 
     private static void invalidate(HttpServletRequest request) {

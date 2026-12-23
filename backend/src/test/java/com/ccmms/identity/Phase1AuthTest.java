@@ -164,4 +164,13 @@ class Phase1AuthTest extends IntegrationTestSupport {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.mustChangePassword").value(true));
     }
+
+    @Test
+    void forgotPasswordReturnsServiceUnavailableWhenMailIsUnconfigured() throws Exception {
+        postJsonNoSession("/api/auth/forgot-password", Map.of("username", "someone"))
+                .andExpect(status().isServiceUnavailable())
+                .andExpect(jsonPath("$.message").value(
+                        "Password reset email is not configured on this server. "
+                                + "Contact your administrator to issue a temporary password."));
+    }
 }

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { Eye, EyeOff, KeyRound, UserRound } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/form'
@@ -12,7 +12,12 @@ import { cn } from '@/lib/utils'
 
 function safeRedirect(value: unknown): string {
   if (typeof value === 'string' && value.startsWith('/') && !value.startsWith('//')) {
-    if (value !== '/login' && value !== '/change-password') {
+    if (
+      value !== '/login' &&
+      value !== '/change-password' &&
+      value !== '/forgot-password' &&
+      !value.startsWith('/reset-password')
+    ) {
       return value
     }
   }
@@ -142,6 +147,15 @@ export function LoginPage() {
             </div>
           </Field>
 
+          <div className="flex items-center justify-end">
+            <Link
+              to="/forgot-password"
+              className="text-xs font-semibold text-primary-dark underline-offset-4 hover:underline"
+            >
+              Forgot password?
+            </Link>
+          </div>
+
           <Button type="submit" size="lg" className="w-full" disabled={busy} aria-busy={busy}>
             {busy ? 'Signing in…' : 'Sign in'}
           </Button>
@@ -149,8 +163,22 @@ export function LoginPage() {
 
         <div className="mt-5 space-y-2 border-t border-border pt-4 text-xs leading-relaxed text-muted-foreground">
           <p>
-            Forgot your password? Contact your administrator. They can issue a temporary password
-            that you must change when you next sign in.
+            Need to reset your password?{' '}
+            <Link
+              to="/forgot-password"
+              className="font-semibold text-primary-dark underline-offset-4 hover:underline"
+            >
+              Request an email reset link
+            </Link>{' '}
+            or{' '}
+            <Link
+              to="/reset-password"
+              className="font-semibold text-primary-dark underline-offset-4 hover:underline"
+            >
+              enter a reset code
+            </Link>
+            . If your account has no registered email, ask your administrator for a temporary
+            password.
           </p>
           <p>
             Setting up CampusMentor for the first time? The server operator must create the initial

@@ -2,7 +2,10 @@ package com.ccmms.identity;
 
 import com.ccmms.identity.IdentityDtos.ChangePasswordRequest;
 import com.ccmms.identity.IdentityDtos.CsrfResponse;
+import com.ccmms.identity.IdentityDtos.ForgotPasswordRequest;
+import com.ccmms.identity.IdentityDtos.ForgotPasswordResponse;
 import com.ccmms.identity.IdentityDtos.LoginRequest;
+import com.ccmms.identity.IdentityDtos.ResetPasswordRequest;
 import com.ccmms.identity.IdentityDtos.SessionUserDto;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -21,9 +24,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthController {
 
     private final AuthService authService;
+    private final PasswordResetService passwordResetService;
 
-    public AuthController(AuthService authService) {
+    public AuthController(AuthService authService, PasswordResetService passwordResetService) {
         this.authService = authService;
+        this.passwordResetService = passwordResetService;
     }
 
     @GetMapping("/csrf")
@@ -57,5 +62,20 @@ public class AuthController {
             HttpServletRequest httpRequest,
             HttpServletResponse httpResponse) {
         authService.changePassword(request, httpRequest, httpResponse);
+    }
+
+    @PostMapping("/forgot-password")
+    public ForgotPasswordResponse forgotPassword(
+            @Valid @RequestBody ForgotPasswordRequest request,
+            HttpServletRequest httpRequest) {
+        return passwordResetService.requestReset(request, httpRequest);
+    }
+
+    @PostMapping("/reset-password")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void resetPassword(
+            @Valid @RequestBody ResetPasswordRequest request,
+            HttpServletRequest httpRequest) {
+        passwordResetService.resetPassword(request, httpRequest);
     }
 }

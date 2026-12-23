@@ -6,6 +6,8 @@ import { RequireRole } from '@/app/routes/RequireRole'
 import { HomePage } from '@/app/routes/HomePage'
 import { LoginPage } from '@/features/auth/LoginPage'
 import { ChangePasswordPage } from '@/features/auth/ChangePasswordPage'
+import { ForgotPasswordPage } from '@/features/auth/ForgotPasswordPage'
+import { ResetPasswordPage } from '@/features/auth/ResetPasswordPage'
 import { HodHomePage } from '@/features/dashboard/HodHomePage'
 import { MentorHomePage } from '@/features/dashboard/MentorHomePage'
 import { StudentHomePage } from '@/features/dashboard/StudentHomePage'
@@ -44,6 +46,14 @@ export const router = createBrowserRouter([
   {
     path: '/login',
     element: <LoginPage />,
+  },
+  {
+    path: '/forgot-password',
+    element: <ForgotPasswordPage />,
+  },
+  {
+    path: '/reset-password',
+    element: <ResetPasswordPage />,
   },
   {
     path: '/change-password',

@@ -422,7 +422,8 @@ public class StudentService {
         if (user.getRole() != Role.STUDENT) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Student account role is invalid");
         }
-        deletionGuard.requireUnreferenced("public.app_user", user.getId(), "student account", "public.student");
+        deletionGuard.requireUnreferenced(
+                "public.app_user", user.getId(), "student account", "public.student", "public.password_reset_token");
         deletionGuard.requireNoAuditHistory("APP_USER", user.getId(), "student account");
 
         auditService.record(

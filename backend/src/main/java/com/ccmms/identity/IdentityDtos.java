@@ -23,6 +23,18 @@ public final class IdentityDtos {
             @NotBlank @Size(min = 10, max = 100) String newPassword) {
     }
 
+    public record ForgotPasswordRequest(
+            @NotBlank @Size(max = 60) String username) {
+    }
+
+    public record ForgotPasswordResponse(String message) {
+    }
+
+    public record ResetPasswordRequest(
+            @NotBlank @Size(max = 200) String token,
+            @NotBlank @Size(min = 10, max = 100) String newPassword) {
+    }
+
     public record CsrfResponse(String token, String headerName) {
     }
 

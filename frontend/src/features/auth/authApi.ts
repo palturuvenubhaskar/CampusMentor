@@ -23,3 +23,11 @@ export function logoutRequest(): Promise<void> {
 export function changePasswordRequest(currentPassword: string, newPassword: string): Promise<void> {
   return apiPost<void>('/auth/change-password', { currentPassword, newPassword })
 }
+
+export function forgotPasswordRequest(username: string): Promise<{ message: string }> {
+  return apiPost<{ message: string }>('/auth/forgot-password', { username })
+}
+
+export function resetPasswordRequest(token: string, newPassword: string): Promise<void> {
+  return apiPost<void>('/auth/reset-password', { token, newPassword })
+}

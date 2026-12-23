@@ -245,7 +245,8 @@ public class UserService {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST, "Only HOD and Class Mentor accounts can be permanently deleted here");
         }
-        deletionGuard.requireUnreferenced("public.app_user", userId, "user", "public.faculty_profile");
+        deletionGuard.requireUnreferenced(
+                "public.app_user", userId, "user", "public.faculty_profile", "public.password_reset_token");
 
         FacultyProfile profile = facultyProfileRepository.findByUserId(userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.CONFLICT, "Faculty profile not found"));

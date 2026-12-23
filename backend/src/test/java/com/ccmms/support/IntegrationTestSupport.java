@@ -28,6 +28,7 @@ import com.ccmms.files.FileMetadataRepository;
 import com.ccmms.identity.AppUser;
 import com.ccmms.identity.AppUserRepository;
 import com.ccmms.identity.FacultyProfileRepository;
+import com.ccmms.identity.PasswordResetTokenRepository;
 import com.ccmms.identity.Role;
 import com.ccmms.institution.AcademicYear;
 import com.ccmms.institution.AcademicYearRepository;
@@ -76,6 +77,7 @@ public abstract class IntegrationTestSupport {
     @Autowired protected ObjectMapper objectMapper;
     @Autowired protected PasswordEncoder passwordEncoder;
     @Autowired protected AppUserRepository userRepository;
+    @Autowired protected PasswordResetTokenRepository passwordResetTokenRepository;
     @Autowired protected FacultyProfileRepository facultyProfileRepository;
     @Autowired protected DepartmentRepository departmentRepository;
     @Autowired protected BranchRepository branchRepository;
