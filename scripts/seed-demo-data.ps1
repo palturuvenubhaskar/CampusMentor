@@ -15,7 +15,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 if ([string]::IsNullOrWhiteSpace($AdminPassword)) {
-    throw 'Pass -AdminPassword or set BOOTSTRAP_ADMIN_PASSWORD before running seed-pilot.ps1.'
+    throw 'Pass -AdminPassword or set BOOTSTRAP_ADMIN_PASSWORD before running seed-demo-data.ps1.'
 }
 
 $session = New-Object Microsoft.PowerShell.Commands.WebRequestSession

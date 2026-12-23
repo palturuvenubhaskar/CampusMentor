@@ -1,6 +1,6 @@
 -- Local development database setup for CCMMS.
 -- Run as a PostgreSQL superuser:
---   & 'C:\Program Files\PostgreSQL\16\bin\psql.exe' -U postgres -h localhost -f scripts/setup-db.sql
+--   & 'C:\Program Files\PostgreSQL\16\bin\psql.exe' -U postgres -h localhost -f scripts/init-db.sql
 --
 -- Creates the dev role and the dev/test databases used by application.yml and
 -- application-test.yml defaults. The password is for local development only;
